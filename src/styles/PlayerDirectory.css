@@ -1,0 +1,493 @@
+.pd-position-buttons {
+  display: flex;
+  justify-content: flex-start;
+  gap: 20px;
+  margin: 20px 0;
+  padding: 15px;
+}
+
+.pd-position-btn {
+  padding: 12px 24px;
+  font-size: 16px;
+  font-weight: 600;
+  font-family: 'Ebirma', sans-serif;
+  color: #ffffff;
+  background: #1A2142CC;
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 
+    inset 0 2px 4px rgba(0, 0, 0, 0.1),
+    0 4px 8px rgba(0, 0, 0, 0.2);
+}
+
+.pd-position-btn.selected {
+  background: #FFC000;
+  color: #000000;
+  border-color: #FFC000;
+  box-shadow: 
+    inset 0 2px 4px rgba(0, 0, 0, 0.2),
+    0 4px 8px rgba(255, 192, 0, 0.3);
+}
+
+.pd-position-btn:hover {
+  background: rgba(255, 255, 255, 0.2);
+  transform: translateY(-2px);
+  box-shadow: 
+    inset 0 2px 4px rgba(0, 0, 0, 0.1),
+    0 6px 12px rgba(0, 0, 0, 0.3);
+}
+
+.pd-position-btn.selected:hover {
+  background: #FFC000;
+  box-shadow: 
+    inset 0 2px 4px rgba(0, 0, 0, 0.2),
+    0 6px 12px rgba(255, 192, 0, 0.4);
+}
+
+.pd-position-btn:active {
+  transform: translateY(0);
+  box-shadow: 
+    inset 0 2px 4px rgba(0, 0, 0, 0.2),
+    0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.pd-cards-container {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 40px;
+  padding: 0 40px;
+  width: 100%;
+  position: relative;
+}
+
+.pd-cards-wrapper {
+  display: flex;
+  gap: 40px;
+  justify-content: center;
+  align-items: center;
+  flex: 1;
+  margin: 0 60px;
+}
+
+.pd-player-card {
+  width: 398px;
+  height: 548px;
+  background-size: 100% 100%;
+  background-position: center;
+  background-repeat: no-repeat;
+  position: relative;
+  overflow: hidden;
+}
+
+.pd-player-card::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 85%;
+  height: 258px;
+  background: rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  z-index: 1;
+  border-radius: 20px;
+}
+
+.pd-player-image {
+  position: absolute;
+  top: 39%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 320px;
+  height: 380px;
+  background-size: contain;
+  background-position: center;
+  background-repeat: no-repeat;
+  z-index: 2;
+}
+
+.pd-player-name {
+  position: absolute;
+  bottom: 15%;
+  left: 50%;
+  transform: translateX(-50%);
+  color: #ffffff;
+  font-size: 24px;
+  font-weight: 600;
+  font-family: 'Plaguard', sans-serif;
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+  z-index: 2;
+  text-align: center;
+  width: 100%;
+  margin-bottom: 15px;
+}
+
+.pd-player-position {
+  position: absolute;
+  bottom: 10%;
+  left: 50%;
+  transform: translateX(-50%);
+  color: #FFC000;
+  font-size: 18px;
+  font-weight: 600;
+  font-family: 'Plaguard', sans-serif;
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+  z-index: 2;
+  text-align: center;
+  width: 100%;
+}
+
+.pd-player-info-left {
+  position: absolute;
+  left: 20px;
+  top: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  z-index: 2;
+}
+
+.pd-position-short {
+  color: #FFC000;
+  font-size: 24px;
+  font-weight: 700;
+  font-family: 'Plaguard', sans-serif;
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+  padding: 5px 10px;
+  border-radius: 5px;
+}
+
+.pd-jersey-number {
+  color: #ffffff;
+  font-size: 32px;
+  font-weight: 700;
+  font-family: 'Plaguard', sans-serif;
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+  padding: 5px 10px;
+  border-radius: 5px;
+}
+
+.pd-player-info-right {
+  position: absolute;
+  right: 20px;
+  top: 20px;
+  display: flex;
+  flex-direction: column;
+  z-index: 2;
+  text-align: right;
+}
+
+.pd-player-age {
+  color: #FFC000;
+  font-size: 20px;
+  font-weight: 600;
+  font-family: 'Plaguard', sans-serif;
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+  padding: 5px 10px;
+  border-radius: 5px;
+  background: rgba(0, 0, 0, 0.3);
+  backdrop-filter: blur(5px);
+  -webkit-backdrop-filter: blur(5px);
+}
+
+.pd-player-nationality {
+  color: #ffffff;
+  font-size: 20px;
+  font-weight: 600;
+  font-family: 'Plaguard', sans-serif;
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+  padding: 5px 10px;
+  border-radius: 5px;
+}
+
+.pd-card-1 {
+  background-image: url('../images/card_background.png');
+}
+
+.pd-card-2 {
+  background-image: url('../images/card_background2.png');
+}
+
+.pd-card-3 {
+  background-image: url('../images/card_background3.png');
+}
+
+.pd-nav-arrow {
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  color: #ffffff;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.3s ease;
+  box-shadow: 
+    inset 0 2px 4px rgba(0, 0, 0, 0.1),
+    0 4px 8px rgba(0, 0, 0, 0.2);
+  position: absolute;
+  z-index: 2;
+}
+
+.pd-nav-arrow svg {
+  width: 24px;
+  height: 24px;
+  filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.2));
+}
+
+.pd-left-arrow {
+  left: 0;
+}
+
+.pd-right-arrow {
+  right: 0;
+}
+
+.pd-nav-arrow:hover {
+  background: rgba(255, 255, 255, 0.2);
+  transform: scale(1.1);
+  box-shadow: 
+    inset 0 2px 4px rgba(0, 0, 0, 0.1),
+    0 6px 12px rgba(0, 0, 0, 0.3);
+}
+
+.pd-nav-arrow:active {
+  transform: scale(0.95);
+}
+
+/* Responsive styles for screens smaller than 1800px */
+@media screen and (max-width: 1799px) {
+  .pd-position-buttons {
+    gap: 13px;
+    padding: 11px;
+  }
+
+  .pd-position-btn {
+    padding: 7px 15px;
+    font-size: 13px;
+  }
+
+  .pd-player-card {
+    width: 270px;
+    height: 371px;
+  }
+
+  .pd-player-card::after {
+    height: 175px;
+    width: 85%;
+  }
+
+  .pd-cards-container {
+    margin-top: 28px;
+    padding: 0 28px;
+  }
+
+  .pd-cards-wrapper {
+    gap: 28px;
+    margin: 0 42px;
+  }
+
+  .pd-nav-arrow {
+    width: 48px;
+    height: 48px;
+  }
+
+  .pd-nav-arrow svg {
+    width: 19px;
+    height: 19px;
+  }
+
+  .pd-player-image {
+    width: 218px;
+    height: 260px;
+  }
+
+  .pd-player-name {
+    font-size: 18px;
+    bottom: 12%;
+    margin-bottom: 12px;
+  }
+  .pd-player-position {
+    font-size: 14px;
+    bottom: 7%;
+  }
+
+  .pd-player-info-left {
+    left: 15px;
+    top: 15px;
+    gap: 8px;
+  }
+  .pd-position-short {
+    font-size: 20px;
+    padding: 4px 8px;
+  }
+  .pd-jersey-number {
+    font-size: 28px;
+    padding: 4px 8px;
+  }
+
+  .pd-player-info-right {
+    right: 15px;
+    top: 15px;
+  }
+  .pd-player-age {
+    font-size: 16px;
+    padding: 4px 8px;
+  }
+  .pd-player-nationality {
+    font-size: 16px;
+    padding: 4px 8px;
+  }
+}
+
+/* Additional breakpoint for smaller screens */
+@media screen and (max-width: 1400px) {
+  .pd-position-buttons {
+    gap: 11px;
+    padding: 9px;
+  }
+
+  .pd-position-btn {
+    padding: 6px 13px;
+    font-size: 12px;
+  }
+
+  .pd-player-card {
+    width: 230px;
+    height: 316px;
+  }
+
+  .pd-player-card::after {
+    height: 149px;
+    width: 85%;
+  }
+
+  .pd-cards-container {
+    margin-top: 22px;
+    padding: 0 22px;
+  }
+
+  .pd-cards-wrapper {
+    gap: 22px;
+    margin: 0 37px;
+  }
+
+  .pd-nav-arrow {
+    width: 42px;
+    height: 42px;
+  }
+
+  .pd-nav-arrow svg {
+    width: 17px;
+    height: 17px;
+  }
+
+  .pd-player-image {
+    width: 186px;
+    height: 220px;
+  }
+
+  .pd-player-name {
+    font-size: 16px;
+    bottom: 10%;
+    margin-bottom: 10px;
+  }
+  .pd-player-position {
+    font-size: 12px;
+    bottom: 5%;
+  }
+
+  .pd-player-info-left {
+    left: 12px;
+    top: 12px;
+    gap: 6px;
+  }
+  .pd-position-short {
+    font-size: 18px;
+    padding: 3px 6px;
+  }
+  .pd-jersey-number {
+    font-size: 24px;
+    padding: 3px 6px;
+  }
+
+  .pd-player-info-right {
+    right: 12px;
+    top: 12px;
+  }
+  .pd-player-age {
+    font-size: 14px;
+    padding: 3px 6px;
+  }
+  .pd-player-nationality {
+    font-size: 14px;
+    padding: 3px 6px;
+  }
+}
+
+/* Breakpoint for very small screens */
+@media screen and (max-width: 1200px) {
+  .pd-position-buttons {
+    gap: 9px;
+    padding: 7px;
+  }
+
+  .pd-position-btn {
+    padding: 5px 11px;
+    font-size: 11px;
+  }
+
+  .pd-player-card {
+    width: 210px;
+    height: 289px;
+  }
+
+  .pd-player-card::after {
+    height: 136px;
+    width: 85%;
+  }
+
+  .pd-cards-container {
+    margin-top: 18px;
+    padding: 0 18px;
+  }
+
+  .pd-cards-wrapper {
+    gap: 18px;
+    margin: 0 32px;
+  }
+
+  .pd-nav-arrow {
+    width: 38px;
+    height: 38px;
+  }
+
+  .pd-nav-arrow svg {
+    width: 15px;
+    height: 15px;
+  }
+
+  .pd-player-image {
+    width: 170px;
+    height: 170px;
+  }
+
+  .pd-player-name {
+    font-size: 14px;
+    bottom: 8%;
+  }
+  .pd-player-position {
+    font-size: 10px;
+    bottom: 3%;
+  }
+} 

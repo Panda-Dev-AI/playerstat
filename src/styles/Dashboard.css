@@ -1,0 +1,951 @@
+/* Dashboard.css */
+
+.dashboard-content {
+  width: 100%;
+}
+
+/* Main row containing all sections */
+.dashboard-main-row {
+  display: flex;
+  gap: 20px;
+  width: 100%;
+  margin-top: 20px;
+  margin-bottom: 20px;
+  align-items: stretch; /* Ensures all sections stretch to match the tallest section */
+}
+
+/* Bottom row containing Players and Substitutions */
+.dashboard-bottom-row {
+  display: flex;
+  gap: 20px;
+  width: 100%;
+  margin-bottom: 20px;
+  align-items: stretch; /* Ensures all sections stretch to match the tallest section */
+}
+
+/* Stats Cards Section */
+.stats-section {
+  flex: 0 0 260px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  grid-template-rows: 1fr 1fr;
+  gap: 15px;
+  height: 100%; /* Let it flex naturally with other sections */
+}
+
+.stats-card {
+  border-radius: 12px;
+  padding: 15px;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  overflow: hidden;
+  background-color: rgba(26, 33, 66, 0.8);
+  backdrop-filter: blur(10px);
+  height: 100%; /* Make sure each card fills its grid cell */
+}
+
+.stats-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+}
+
+.performance::before {
+  background-color: #4CAF50;
+}
+
+.players::before {
+  background-color: #FF9800;
+}
+
+.injuries::before {
+  background-color: #f44336;
+}
+
+.endurance::before {
+  background-color: #2196F3;
+}
+
+.card-title {
+  font-size: 16px;
+  color: white;
+  font-weight: 500;
+  margin-bottom: 15px;
+}
+
+.card-value {
+  font-size: 35px;
+  color: white;
+  font-weight: bold;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: 1;
+}
+
+/* Live Player Tracking Section */
+.tracking-section {
+  flex: 1;
+  background-color: rgba(26, 33, 66, 0.8);
+  border-radius: 12px;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  backdrop-filter: blur(10px);
+}
+
+.section-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 15px 20px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.section-header h2 {
+  color: white;
+  font-size: 18px;
+  margin: 0;
+  font-weight: 500;
+}
+
+.live-badge {
+  background-color: #AC0202;
+  color: white;
+  font-size: 12px;
+  font-weight: bold;
+  padding: 4px 10px;
+  border-radius: 4px;
+}
+
+.tracking-content {
+  display: flex;
+  padding: 15px;
+  gap: 15px;
+  flex: 1;
+}
+
+.field-map {
+  flex: 0 0 180px;
+  background-color: #2F7D32;
+  border-radius: 10px;
+  position: relative;
+  /* Remove fixed height to match stats container */
+  height: 100%;
+}
+
+.player-dot {
+  position: absolute;
+  width: 28px;
+  height: 28px;
+  background-color: white;
+  border-radius: 50%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  transform: translate(-50%, -50%);
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+}
+
+.player-dot span {
+  color: #f44336;
+  font-weight: bold;
+  font-size: 14px;
+}
+
+.stats-container {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  height: 100%;
+}
+
+.stats-row {
+  display: flex;
+  gap: 10px;
+  height: 50%;
+}
+
+.track-stat {
+  flex: 1;
+  border-radius: 8px;
+  padding: 15px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.stat-label {
+  color: rgba(255, 255, 255, 0.8);
+  font-size: 16px;
+  margin-bottom: 8px;
+}
+
+.stat-value {
+  color: white;
+  font-size: 24px;
+  font-weight: bold;
+}
+
+.total-distance, .top-speed, .sprint-distance, .avg-speed {
+  background-color: rgba(26, 33, 66, 0.8);
+}
+
+.avg-speed::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  right: 0;
+  width: 4px;
+  background-color: #2196F3;
+}
+
+.top-speed::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  right: 0;
+  width: 4px;
+  background-color: #FB7112;
+}
+
+.total-distance::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  right: 0;
+  width: 4px;
+  background-color: #28AD5C;
+}
+
+.sprint-distance::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  right: 0;
+  width: 4px;
+  background-color: #E24345;
+}
+
+.track-button {
+  background-color: rgba(20, 27, 56, 0.9);
+  color: white;
+  padding: 15px;
+  text-align: center;
+  cursor: pointer;
+  font-weight: 500;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+/* Players On The Field Section */
+.players-on-field-section {
+  flex: 1;
+  background-color: rgba(26, 33, 66, 0.8);
+  border-radius: 12px;
+  overflow: hidden;
+  backdrop-filter: blur(10px);
+  display: flex;
+  flex-direction: column;
+}
+
+.dots-indicator {
+  display: flex;
+  gap: 5px;
+}
+
+.dot {
+  width: 8px;
+  height: 8px;
+  background-color: rgba(255, 255, 255, 0.3);
+  border-radius: 50%;
+}
+
+.dot.active {
+  background-color: white;
+}
+
+.players-content {
+  padding: 20px;
+  display: flex;
+  flex: 1;
+}
+
+.player-profile {
+  display: flex;
+  align-items: center;
+}
+
+.player-image {
+  width: 120px;
+  height: 160px;
+  overflow: hidden;
+  border-radius: 8px;
+  margin-right: 30px;
+}
+
+.player-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.player-info {
+  display: flex;
+  flex-direction: column;
+  color: white;
+}
+
+.player-name {
+  font-size: 24px;
+  font-weight: bold;
+  margin: 0 0 5px 0;
+}
+
+.player-position {
+  font-size: 16px;
+  color: rgba(255, 255, 255, 0.7);
+  margin-bottom: 10px;
+}
+
+.player-number {
+  font-size: 36px;
+  font-weight: bold;
+  color: #FFD700;
+  margin-bottom: 20px;
+}
+
+.view-more-btn {
+  font-size: 14px;
+  color: white;
+  background-color: rgba(20, 27, 56, 0.9);
+  padding: 8px 16px;
+  border-radius: 4px;
+  width: max-content;
+  cursor: pointer;
+}
+
+/* Recommended Substitutions Section */
+.substitutions-section {
+  flex: 2;
+  background-color: rgba(26, 33, 66, 0.8);
+  border-radius: 12px;
+  overflow: hidden;
+  backdrop-filter: blur(10px);
+  display: flex;
+  flex-direction: column;
+}
+
+.sub-title {
+  display: flex;
+  flex-direction: column;
+}
+
+.sub-subtitle {
+  font-size: 12px;
+  color: rgba(255, 255, 255, 0.6);
+  margin-top: 5px;
+}
+
+.live-updates {
+  background-color: #28AD5C;
+  color: white;
+  font-size: 12px;
+  font-weight: bold;
+  padding: 4px 10px;
+  border-radius: 4px;
+  display: flex;
+  align-items: center;
+}
+
+.live-updates::before {
+  content: '';
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  background-color: white;
+  border-radius: 50%;
+  margin-right: 5px;
+}
+
+.substitutions-rows {
+  padding: 15px;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.substitution-row {
+  display: flex;
+  align-items: center;
+  margin-bottom: 15px;
+  padding-bottom: 15px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  flex: 1;
+}
+
+.substitution-row:last-child {
+  margin-bottom: 0;
+  padding-bottom: 0;
+  border-bottom: none;
+}
+
+.player-sub-card {
+  flex: 1;
+  display: flex;
+  background-color: rgba(38, 46, 82, 0.5);
+  border-radius: 8px;
+  padding: 10px;
+}
+
+.player-sub-image {
+  width: 70px;
+  height: 80px;
+  overflow: hidden;
+  border-radius: 6px;
+  margin-right: 15px;
+}
+
+.player-sub-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.player-sub-info {
+  flex: 1;
+}
+
+.player-sub-name {
+  font-size: 16px;
+  font-weight: bold;
+  color: white;
+  display: flex;
+  align-items: center;
+  margin-bottom: 4px;
+}
+
+.status-tag {
+  margin-left: 8px;
+  font-size: 10px;
+  padding: 2px 6px;
+  border-radius: 3px;
+}
+
+.status-tag.high {
+  background-color: #E24345;
+}
+
+.status-tag.ready {
+  background-color: #28AD5C;
+}
+
+.player-sub-position {
+  font-size: 12px;
+  color: rgba(255, 255, 255, 0.7);
+  margin-bottom: 10px;
+}
+
+.player-sub-metrics {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.metric {
+  display: flex;
+  align-items: center;
+  font-size: 12px;
+}
+
+.metric-label {
+  color: rgba(255, 255, 255, 0.7);
+  width: 80px;
+}
+
+.metric-bar {
+  flex: 1;
+  height: 6px;
+  background-color: rgba(255, 255, 255, 0.1);
+  border-radius: 3px;
+  margin: 0 10px;
+  overflow: hidden;
+}
+
+.metric-fill {
+  height: 100%;
+  border-radius: 3px;
+}
+
+.metric-value {
+  color: white;
+  width: 30px;
+  text-align: right;
+}
+
+.substitution-arrows {
+  display: flex;
+  flex-direction: column;
+  padding: 0 15px;
+}
+
+.arrow-right, .arrow-left {
+  font-size: 20px;
+  color: white;
+  margin: 5px 0;
+}
+
+/* Make all sections match height */
+.dashboard-main-row > div,
+.dashboard-bottom-row > div {
+  display: flex;
+  flex-direction: column;
+}
+
+/* Make content fill remaining space in the dashboard properly */
+.players-on-field-section,
+.substitutions-section {
+  display: flex;
+  flex-direction: column;
+}
+
+.players-content,
+.substitutions-rows {
+  flex: 1;
+}
+
+/* Make players and substitutions match height */
+.dashboard-bottom-row {
+  min-height: 250px;
+}
+
+/* NEW: Responsive styles for screens less than 1800px */
+@media (max-width: 1800px) {
+  /* General size reductions */
+  .dashboard-main-row,
+  .dashboard-bottom-row {
+    gap: 15px;
+  }
+  
+  /* Stats section */
+  .stats-section {
+    flex: 0 0 220px;
+    gap: 10px;
+  }
+  
+  .card-title {
+    font-size: 14px;
+    margin-bottom: 10px;
+  }
+  
+  .card-value {
+    font-size: 28px;
+  }
+  
+  /* Weather section */
+  .weather-section {
+    flex: 0 0 200px;
+  }
+  
+  .weather-circle {
+    width: 65px;
+    height: 65px;
+  }
+  
+  .circle-inner {
+    font-size: 12px;
+  }
+  
+  .weather-label {
+    font-size: 11px;
+  }
+  
+  /* Field tracking section */
+  .section-header h2 {
+    font-size: 16px;
+  }
+  
+  .field-map {
+    flex: 0 0 160px;
+  }
+  
+  .player-dot {
+    width: 24px;
+    height: 24px;
+  }
+  
+  .player-dot span {
+    font-size: 12px;
+  }
+  
+  .stat-label {
+    font-size: 14px;
+  }
+  
+  .stat-value {
+    font-size: 20px;
+  }
+  
+  .track-button {
+    padding: 12px;
+    font-size: 14px;
+  }
+  
+  /* Player profile */
+  .player-image {
+    width: 100px;
+    height: 140px;
+    margin-right: 20px;
+  }
+  
+  .player-name {
+    font-size: 20px;
+  }
+  
+  .player-position {
+    font-size: 14px;
+  }
+  
+  .player-number {
+    font-size: 30px;
+    margin-bottom: 15px;
+  }
+  
+  .view-more-btn {
+    font-size: 12px;
+    padding: 6px 12px;
+  }
+  
+  /* Substitutions */
+  .player-sub-image {
+    width: 60px;
+    height: 70px;
+  }
+  
+  .player-sub-name {
+    font-size: 14px;
+  }
+  
+  .player-sub-position {
+    font-size: 11px;
+  }
+  
+  .metric-label {
+    font-size: 11px;
+    width: 60px;
+  }
+  
+  .metric-value {
+    font-size: 11px;
+    width: 28px;
+  }
+  
+  .substitution-arrows {
+    padding: 0 10px;
+  }
+  
+  .arrow-right, .arrow-left {
+    font-size: 16px;
+  }
+}
+
+/* Even smaller screens - further reductions */
+@media (max-width: 1500px) {
+  .stats-section {
+    flex: 0 0 200px;
+  }
+  
+  .card-value {
+    font-size: 24px;
+  }
+  
+  .weather-section {
+    flex: 0 0 180px;
+  }
+  
+  .weather-circle {
+    width: 55px;
+    height: 55px;
+  }
+  
+  .circle-inner {
+    font-size: 11px;
+  }
+  
+  .field-map {
+    flex: 0 0 140px;
+  }
+  
+  .stat-value {
+    font-size: 18px;
+  }
+  
+  .player-image {
+    width: 90px;
+    height: 120px;
+  }
+  
+  .player-name {
+    font-size: 18px;
+  }
+  
+  .player-number {
+    font-size: 26px;
+  }
+  
+  .player-sub-image {
+    width: 50px;
+    height: 60px;
+  }
+  
+  .player-sub-name {
+    font-size: 13px;
+  }
+  
+  /* Reduce padding throughout */
+  .stats-card,
+  .track-stat,
+  .section-header,
+  .tracking-content,
+  .substitutions-rows,
+  .players-content {
+    padding: 10px;
+  }
+  
+  .player-sub-card {
+    padding: 8px;
+  }
+}
+
+/* Media Queries for Responsive Design */
+@media (max-width: 1200px) {
+  .dashboard-main-row,
+  .dashboard-bottom-row {
+    flex-wrap: wrap;
+  }
+  
+  .stats-section {
+    flex: 0 0 calc(50% - 10px);
+  }
+  
+  .tracking-section {
+    flex: 0 0 100%;
+    order: -1;
+    margin-bottom: 20px;
+  }
+  
+  .weather-section {
+    flex: 0 0 calc(50% - 10px);
+  }
+  
+  .players-on-field-section,
+  .substitutions-section {
+    flex: 0 0 100%;
+  }
+  
+  .substitutions-section {
+    margin-top: 20px;
+  }
+  
+  .substitution-row {
+    flex-direction: column;
+  }
+  
+  .substitution-arrows {
+    flex-direction: row;
+    padding: 10px 0;
+  }
+  
+  .arrow-right, .arrow-left {
+    margin: 0 10px;
+  }
+}
+
+@media (max-width: 992px) {
+  .dashboard-main-row,
+  .dashboard-bottom-row {
+    flex-direction: column;
+  }
+  
+  .stats-section, 
+  .weather-section,
+  .players-on-field-section,
+  .substitutions-section {
+    width: 100%;
+    min-height: auto;
+  }
+  
+  .tracking-content {
+    flex-direction: column;
+  }
+  
+  .field-map {
+    width: 100%;
+    height: 200px; /* Reduced height for mobile */
+    margin-bottom: 15px;
+  }
+  
+  .stats-container {
+    width: 100%;
+  }
+  
+  .player-profile {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+  }
+  
+  .player-image {
+    margin-right: 0;
+    margin-bottom: 15px;
+  }
+  
+  .player-info {
+    align-items: center;
+  }
+
+  /* Further reduce font sizes for mobile view */
+  .card-title {
+    font-size: 13px;
+  }
+  
+  .card-value {
+    font-size: 22px;
+  }
+  
+  .section-header h2 {
+    font-size: 15px;
+  }
+
+  .stat-label {
+    font-size: 13px;
+  }
+  
+  .stat-value {
+    font-size: 16px;
+  }
+}
+
+/* Improve appearance on very large screens */
+@media (min-width: 1800px) {
+  .dashboard-content {
+    max-width: 1800px;
+    margin: 0 auto;
+  }
+}
+
+/* Fix for very small mobile screens */
+@media (max-width: 576px) {
+  .stats-section {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  
+  .substitution-row {
+    padding-bottom: 10px;
+    margin-bottom: 10px;
+  }
+  
+  .player-sub-card {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    width: 100%;
+    padding: 15px;
+    margin: 10px 0;
+    background-color: rgba(38, 46, 82, 0.5);
+    border-radius: 8px;
+  }
+  
+  .player-sub-image {
+    width: 100px;
+    height: 120px;
+    margin: 0 auto 15px;
+  }
+  
+  .player-sub-info {
+    width: 100%;
+    max-width: 300px;
+    margin: 0 auto;
+  }
+  
+  .player-sub-metrics {
+    width: 100%;
+    max-width: 300px;
+    margin: 15px auto 0;
+  }
+  
+  .metric {
+    font-size: 12px;
+    margin: 8px 0;
+  }
+  
+  .metric-label {
+    width: 70px;
+  }
+  
+  .metric-bar {
+    height: 8px;
+  }
+  
+  .player-dot {
+    width: 20px;
+    height: 20px;
+  }
+  
+  .player-dot span {
+    font-size: 10px;
+  }
+}
+
+.loading-placeholder {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  width: 100%;
+  background-color: #f5f5f5;
+  color: #333;
+  font-size: 14px;
+  border-radius: 8px;
+  padding: 20px;
+  text-align: center;
+  box-shadow: inset 0 0 5px rgba(0, 0, 0, 0.1);
+  animation: pulse 1.5s infinite ease-in-out;
+}
+
+@keyframes pulse {
+  0% { opacity: 0.6; }
+  50% { opacity: 1; }
+  100% { opacity: 0.6; }
+}
+
+/* Add this to your Dashboard.css file */
+
+.track-button {
+  /* Keep your existing styles */
+  cursor: pointer;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+.track-button:hover {
+  /* Slightly change the background color on hover */
+  background-color: rgba(18, 23, 44, 0.9);
+    color: #ffffff; /* Make sure the text remains visible */
+  /* You could also add a subtle box-shadow for more effect */
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+}
+

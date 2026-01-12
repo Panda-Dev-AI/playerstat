@@ -1,0 +1,304 @@
+/* TrackPlayerLive.css */
+
+.tp-track-player-live-content {
+    width: 100%;
+    min-height: calc(100vh - 60px); /* Adjust based on your Layout's header height */
+  }
+  
+  .tp-track-player-container {
+    padding: 20px 0px;
+    color: white;
+    width: 100%;
+  }
+  
+  .tp-track-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 15px; /* Reduced from 30px to minimize space */
+    padding: 0; /* Removed vertical padding */
+    border-radius: 10px;
+  }
+  
+  .tp-track-header h1 {
+    margin: 0;
+    font-family: 'Ebrima', sans-serif;
+    color: #ffffff;
+    display: flex;
+    align-items: center;
+  }
+  
+  .tp-button-container {
+    display: flex;
+    gap: 10px;
+  }
+  
+  .tp-back-button {
+    background-color: #1A2142CC;
+    color: white;
+    padding: 8px 16px;
+    border: none;
+    border-radius: 4px;
+    font-family: 'Ebrima', sans-serif;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+  }
+  
+  .tp-back-button:hover {
+    background-color: #5a6394cc;
+  }
+  
+  .tp-settings-button {
+    padding: 8px 16px;
+    border-radius: 4px;
+    background: #1B2668;
+    color: white;
+    border: none;
+    cursor: pointer;
+    font-family: 'Ebrima', sans-serif;
+    font-size: 1rem;
+  }
+  
+  .tp-settings-button:hover {
+    background-color: #2a3780;
+  }
+  
+  .tp-status-indicator {
+    margin-left: 20px;
+    display: flex;
+    align-items: center;
+  }
+  
+  /* New status text styling with the requested 0.9em font size */
+  .tp-status-text {
+    font-size: 0.6em !important;
+    font-weight: 600;
+  }
+  
+  .tp-status-online {
+    color: #4ade80;
+  }
+  
+  .tp-status-offline {
+    color: #f87171;
+  }
+  
+  .tp-map-container {
+    width: 100%;
+    height: 75vh;
+    overflow: hidden;
+    border-radius: 10px;
+    /* box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2); */
+    margin-top: 0; /* Ensure no extra margin */
+  }
+  
+  .tp-field-visualization {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    min-height: 400px;
+  }
+  
+  /* Player dots and visualization styles */
+  /* .tp-w-full {
+    width: 100%;
+  }
+  
+  .tp-h-full {
+    height: 100%;
+  } */
+  
+  .tp-player-dot {
+    filter: drop-shadow(0 0 4px rgba(59, 130, 246, 0.5));
+    transition: all 0.3s ease;
+  }
+  
+  .tp-player-number {
+    text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.8);
+    transition: all 0.3s ease;
+  }
+  
+  .tp-player-ring {
+    transition: all 0.3s ease;
+  }
+  
+  .tp-player-group {
+    transition: transform 0.3s ease;
+  }
+  
+  /* Settings Modal */
+  .tp-settings-modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.7);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+  }
+  
+  .tp-settings-modal {
+    background: #000000;
+    padding: 25px;
+    border-radius: 8px;
+    width: 400px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.5);
+    animation: slideIn 0.3s ease-out;
+    color: white;
+  }
+  
+  .tp-settings-modal h2 {
+    margin-top: 0;
+    color: white;
+    font-family: 'Ebrima', sans-serif;
+    font-size: 1.5rem;
+    margin-bottom: 20px;
+  }
+  
+  .tp-settings-form {
+    margin: 20px 0;
+  }
+  
+  .tp-settings-form label {
+    display: block;
+    margin-bottom: 15px;
+    color: #ffffff;
+    font-family: 'Ebrima', sans-serif;
+  }
+  
+  .tp-settings-form input {
+    width: 100%;
+    padding: 10px;
+    margin-top: 8px;
+    border-radius: 4px;
+    border: 1px solid #404040;
+    background: #1a1a1a;
+    color: white;
+    font-family: 'Ebrima', sans-serif;
+  }
+  
+  /* Remove number input spinners */
+  .tp-settings-form input[type="number"]::-webkit-inner-spin-button,
+  .tp-settings-form input[type="number"]::-webkit-outer-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+  }
+  
+  .tp-settings-form input[type="number"] {
+    -moz-appearance: textfield;
+  }
+  
+  .tp-settings-form input:focus {
+    outline: none;
+    border-color: #666666;
+    box-shadow: 0 0 0 2px rgba(102, 102, 102, 0.2);
+  }
+  
+  .tp-settings-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    margin-top: 25px;
+  }
+  
+  .tp-cancel-button {
+    padding: 8px 16px;
+    border-radius: 4px;
+    border: 1px solid #2a3780;
+    background: transparent;
+    color: white;
+    cursor: pointer;
+    font-family: 'Ebrima', sans-serif;
+    transition: all 0.3s ease;
+  }
+  
+  .tp-cancel-button:hover {
+    background: rgba(42, 55, 128, 0.2);
+  }
+  
+  .tp-save-button {
+    padding: 8px 16px;
+    border-radius: 4px;
+    background: #1B2668;
+    color: white;
+    border: none;
+    cursor: pointer;
+    font-family: 'Ebrima', sans-serif;
+    transition: background-color 0.3s ease;
+  }
+  
+  .tp-save-button:hover {
+    background-color: #2a3780;
+  }
+  
+  /* Animation for modal */
+  @keyframes slideIn {
+    0% {
+      transform: translateY(-20px);
+      opacity: 0;
+    }
+    100% {
+      transform: translateY(0);
+      opacity: 1;
+    }
+  }
+  
+  /* Responsive styles */
+  @media screen and (max-width: 768px) {
+    .tp-track-header {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 15px;
+      padding: 0;
+      margin-bottom: 15px;
+    }
+  
+    .tp-track-header h1 {
+      font-size: 1.5rem;
+      margin-bottom: 5px;
+    }
+  
+    .tp-button-container {
+      width: 100%;
+      display: flex;
+      gap: 10px;
+    }
+  
+    .tp-back-button, .tp-settings-button {
+      flex: 1;
+      text-align: center;
+    }
+  
+    .tp-settings-modal {
+      width: 90%;
+      max-width: 400px;
+    }
+  }
+  
+  @media screen and (max-width: 480px) {
+    .tp-track-player-container {
+      padding: 10px;
+    }
+  
+    .tp-track-header h1 {
+      font-size: 1.25rem;
+    }
+  
+    .tp-status-indicator {
+      margin-left: 10px;
+      font-size: 0.9rem;
+    }
+  
+    .tp-button-container {
+      flex-direction: column;
+      width: 100%;
+    }
+  
+    .tp-back-button, .tp-settings-button {
+      width: 100%;
+    }
+  }

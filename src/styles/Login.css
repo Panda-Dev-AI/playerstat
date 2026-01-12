@@ -1,0 +1,932 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap');
+
+/* Reset and base styles */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html, body, #root {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+  width: 100%;
+  overflow: hidden;
+  font-family: 'Ebrima', 'Poppins', sans-serif;
+}
+
+.login-container {
+  height: 100vh;
+  width: 100%;
+  position: relative;
+  overflow: hidden;
+  background-color: #1a237e;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  cursor: default;
+}
+
+.background-image {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-image: url('../images/football-player.png');
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  z-index: 0; /* Ensure background stays behind other elements */
+  transition: transform 0.3s ease-out;
+  will-change: transform;
+}
+
+/* Mouse glow effect */
+.login-container::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  background: radial-gradient(
+    circle 200px at var(--x, 50%) var(--y, 50%), 
+    rgba(255, 192, 0, 0.1), 
+    transparent 60%
+  );
+  z-index: 1; /* Just above background but below content */
+}
+
+/* Header styles */
+.header {
+  position: relative;
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 16px 5%;
+  z-index: 10; /* Above background and glow effect */
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  font-family: 'Poppins', sans-serif;
+  font-weight: bold;
+  font-size: clamp(16px, 4vw, 24px);
+  white-space: nowrap;
+}
+
+.logo-text {
+  color: #FFC000;
+}
+
+.logo-hyphen {
+  color: #ffffff;
+}
+
+.logo-ai {
+  color: #FFC000;
+}
+
+.contact-button {
+  background-color: #FFC000;
+  color: #1a237e;
+  border: none;
+  border-radius: 30px;
+  padding: 8px 25px;
+  font-weight: 800;
+  cursor: pointer;
+  font-size: clamp(12px, 3vw, 16px);
+  font-family: 'Ebrima', sans-serif;
+  box-shadow: inset 0 1px 3px rgba(255, 255, 255, 0.3), 0 4px 8px rgba(0, 0, 0, 0.3);
+  white-space: nowrap;
+  transition: transform 0.15s ease, box-shadow 0.15s ease, color 0.2s ease;
+  position: relative;
+  z-index: 10; /* Same as header */
+}
+
+.contact-button:hover {
+  color: #1a237e;
+  transform: translateY(-2px);
+  box-shadow: inset 0 1px 3px rgba(255, 255, 255, 0.5), 0 6px 12px rgba(0, 0, 0, 0.4);
+}
+
+.contact-button:active {
+  transform: translateY(0);
+  box-shadow: inset 0 2px 5px rgba(0, 0, 0, 0.2), 0 2px 5px rgba(0, 0, 0, 0.2);
+}
+
+/* Main content styles */
+.overlay-container {
+  position: relative;
+  flex: 1;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 5; /* Above background */
+  width: 100%;
+  padding: 0 10px;
+}
+
+.oval-overlay {
+  max-width: 650px;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16/10;
+  background-color: rgba(28, 54, 150, 0.7);
+  border-radius: 50%;
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+  margin: 0 auto;
+  backdrop-filter: blur(5px);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  z-index: 5; /* Same as container */
+}
+
+.oval-overlay:hover {
+  box-shadow: 0 0 30px rgba(255, 192, 0, 0.2);
+}
+
+/* Yellow semi-circular border */
+.oval-overlay::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  border: 2px solid transparent;
+  border-top: 8px solid #FFC000;
+  border-right: 4px solid #FFC000;
+  box-sizing: border-box;
+  transition: border 0.3s ease;
+  z-index: 1; /* Above overlay background */
+}
+
+.login-form-container {
+  width: 85%;
+  max-width: 400px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 0 5px;
+  position: relative;
+  z-index: 2; /* Above overlay */
+}
+
+.login-heading {
+  color: white;
+  text-align: left;
+  font-size: clamp(20px, 5vw, 28px);
+  margin-bottom: 15px;
+  font-weight: 800;
+  font-family: 'Ebrima', sans-serif;
+  width: 100%;
+}
+
+form {
+  width: 100%;
+  position: relative;
+  z-index: 2; /* Ensure form is above all backgrounds */
+}
+
+.error-message {
+  padding: 10px;
+  background-color: rgba(255, 0, 0, 0.3);
+  color: white;
+  border-radius: 4px;
+  margin-bottom: 15px;
+  text-align: center;
+  width: 100%;
+  font-size: clamp(12px, 3vw, 14px);
+}
+
+.form-group {
+  position: relative;
+  margin-bottom: 15px;
+  width: 100%;
+}
+
+input[type="text"], 
+input[type="password"] {
+  width: 100%;
+  padding: 12px;
+  background-color: rgba(255, 255, 255, 0.2);
+  border: none;
+  border-radius: 4px;
+  color: white;
+  font-size: 16px;
+  transition: background-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+input[type="text"]:focus, 
+input[type="password"]:focus {
+  background-color: rgba(255, 255, 255, 0.3);
+  outline: none;
+  box-shadow: 0 0 0 2px rgba(255, 192, 0, 0.5);
+}
+
+input::placeholder {
+  color: rgba(255, 255, 255, 0.7);
+}
+
+.password-toggle {
+  position: absolute;
+  right: 10px;
+  top: 50%;
+  transform: translateY(-50%);
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: white;
+  z-index: 3; /* Above input */
+  padding: 5px;
+  transition: transform 0.2s ease;
+}
+
+.password-toggle:hover {
+  transform: translateY(-50%) scale(1.1);
+}
+
+.eye-icon {
+  display: inline-block;
+  width: 16px;
+  height: 16px;
+  background-size: contain;
+  background-image: url('../images/eye-icon.png');
+}
+
+.form-options {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+  color: white;
+  font-size: 14px;
+  width: 100%;
+}
+
+.remember-me {
+  display: flex;
+  align-items: center;
+}
+
+.remember-me input {
+  margin-right: 5px;
+  cursor: pointer;
+}
+
+.forgot-password {
+  color: white;
+  text-decoration: none;
+  transition: color 0.2s ease, text-shadow 0.2s ease;
+}
+
+.forgot-password:hover {
+  color: #FFC000;
+  text-shadow: 0 0 8px rgba(255, 192, 0, 0.5);
+}
+
+.sign-in-button {
+  width: 100%;
+  padding: 12px;
+  background-color: #FFC000;
+  color: #1a237e;
+  border: none;
+  border-radius: 4px;
+  font-size: 16px;
+  font-weight: 800;
+  cursor: pointer;
+  transition: background-color 0.3s, transform 0.2s, box-shadow 0.3s;
+  box-shadow: inset 0 1px 3px rgba(255, 255, 255, 0.3), 0 4px 8px rgba(0, 0, 0, 0.3);
+  position: relative;
+  overflow: hidden;
+}
+
+.sign-in-button:hover {
+  background-color: #FFC000;
+  color: #1a237e;
+  box-shadow: inset 0 1px 5px rgba(255, 255, 255, 0.4), 0 5px 10px rgba(0, 0, 0, 0.3);
+  transform: translateY(-2px);
+}
+
+.sign-in-button:active {
+  box-shadow: inset 0 2px 8px rgba(0, 0, 0, 0.3), 0 1px 2px rgba(0, 0, 0, 0.2);
+  transform: translateY(1px);
+}
+
+/* Add ripple effect for sign-in button */
+.sign-in-button::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 5px;
+  height: 5px;
+  background: rgba(255, 255, 255, 0.5);
+  opacity: 0;
+  border-radius: 100%;
+  transform: scale(1, 1) translate(-50%, -50%);
+  transform-origin: 50% 50%;
+}
+
+.sign-in-button:focus:not(:active)::after {
+  animation: ripple 1s ease-out;
+}
+
+@keyframes ripple {
+  0% {
+    transform: scale(0, 0);
+    opacity: 0.5;
+  }
+  20% {
+    transform: scale(25, 25);
+    opacity: 0.3;
+  }
+  100% {
+    opacity: 0;
+    transform: scale(40, 40);
+  }
+}
+
+.sign-in-button:disabled {
+  background-color: #cccccc;
+  cursor: not-allowed;
+  box-shadow: inset 0 1px 3px rgba(255, 255, 255, 0.2), 0 2px 4px rgba(0, 0, 0, 0.1);
+  transform: none;
+}
+
+/* Footer styles */
+.powered-by {
+  position: relative;
+  width: 100%;
+  text-align: center;
+  color: rgba(255, 255, 255, 0.5);
+  font-size: 14px;
+  z-index: 10; /* Same as header */
+  font-weight: 600;
+  letter-spacing: 1.5px;
+  padding: 15px 0;
+  margin-top: auto; /* Push to bottom */
+}
+
+.acufore-text {
+  color: rgba(255, 255, 255, 1);
+  font-weight: 600;
+  letter-spacing: 2px;
+  transition: color 0.3s ease;
+}
+
+.powered-by:hover .acufore-text {
+  color: #FFC000;
+}
+
+/* Mobile Styles - Hide oval and show rectangular form */
+@media screen and (max-width: 767px) {
+  .oval-overlay {
+    /* Hide oval shape */
+    border-radius: 12px;
+    aspect-ratio: auto;
+    background-color: rgba(28, 54, 150, 0.9);
+    max-width: 400px;
+    height: auto;
+    padding: 25px 15px;
+  }
+  
+  /* Remove the oval's yellow border */
+  .oval-overlay::before {
+    display: none;
+  }
+  
+  .oval-overlay {
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+  }
+  
+  /* Add a top border for mobile */
+  .oval-overlay::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 15%;
+    width: 70%;
+    height: 4px;
+    background-color: #FFC000;
+    border-radius: 0 0 4px 4px;
+  }
+  
+  .login-form-container {
+    width: 100%;
+    padding: 0;
+  }
+  
+  .form-options {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 15px;
+  }
+  
+  .forgot-password {
+    align-self: flex-end;
+    margin-top: -25px;
+  }
+  
+  /* Disable background movement on mobile */
+  .background-image {
+    transition: none;
+  }
+  
+  /* Disable glow effect on mobile */
+  .login-container::after {
+    display: none;
+  }
+}
+
+/* Small mobile devices (portrait) */
+@media screen and (max-width: 480px) {
+  .overlay-container {
+    padding: 0 20px;
+  }
+  
+  .oval-overlay {
+    width: 100%;
+    padding: 20px 15px;
+  }
+  
+  .login-form-container {
+    width: 100%;
+  }
+  
+  input[type="text"], 
+  input[type="password"] {
+    padding: 10px;
+    font-size: 14px;
+  }
+  
+  .sign-in-button {
+    padding: 10px;
+    font-size: 14px;
+  }
+}
+
+/* Tablets */
+@media screen and (min-width: 768px) and (max-width: 1023px) {
+  .oval-overlay {
+    width: 80%;
+    aspect-ratio: 16/10;
+  }
+  
+  .login-form-container {
+    width: 80%;
+  }
+}
+
+/* Large screens and desktops */
+@media screen and (min-width: 1024px) {
+  .oval-overlay {
+    width: 650px;
+    aspect-ratio: 16/10;
+  }
+  
+  .login-form-container {
+    width: 400px;
+  }
+}
+
+/* Special case for very small heights */
+@media screen and (max-height: 600px) {
+  .header {
+    padding: 10px 5%;
+  }
+  
+  .powered-by {
+    padding: 10px 0;
+  }
+  
+  .form-group {
+    margin-bottom: 10px;
+  }
+}
+
+/* Landscape orientation adjustments */
+@media screen and (max-height: 500px) and (orientation: landscape) {
+  .overlay-container {
+    align-items: flex-start;
+    padding-top: 10px;
+  }
+  
+  .oval-overlay {
+    border-radius: 12px;
+    aspect-ratio: auto;
+    padding: 15px;
+    transform: scale(0.9);
+  }
+  
+  .form-group {
+    margin-bottom: 8px;
+  }
+  
+  .form-options {
+    margin-bottom: 10px;
+  }
+  
+  .powered-by {
+    padding: 5px 0;
+  }
+}
+
+/* iPhone SE and other very small devices */
+@media screen and (max-width: 375px) {
+  .oval-overlay {
+    padding: 15px 12px;
+  }
+  
+  .login-heading {
+    font-size: 20px;
+    margin-bottom: 12px;
+  }
+  
+  .logo {
+    font-size: 16px;
+  }
+  
+  .contact-button {
+    padding: 6px 12px;
+    font-size: 12px;
+  }
+  
+  .form-group {
+    margin-bottom: 12px;
+  }
+  
+  .powered-by {
+    font-size: 12px;
+  }
+}
+
+/* Add these styles to your existing Login.css file */
+
+/* Loading overlay */
+.loading-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(26, 35, 126, 0.85);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+  animation: fadeIn 0.3s ease-out;
+  backdrop-filter: blur(4px);
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.loading-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Football loader */
+.football-loader {
+  position: relative;
+  height: 120px;
+  width: 120px;
+  margin-bottom: 30px;
+}
+
+.football {
+  position: absolute;
+  width: 60px;
+  height: 60px;
+  background-color: #FFC000;
+  border-radius: 50%;
+  animation: bounce 1.5s infinite ease-in-out;
+  box-shadow: 0 0 20px rgba(255, 192, 0, 0.6);
+  top: 10px;
+  left: 30px;
+  transform-style: preserve-3d;
+  perspective: 800px;
+}
+
+.football-pattern {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  background: radial-gradient(circle at 30% 30%, transparent 10%, rgba(0, 0, 0, 0.2) 10%, rgba(0, 0, 0, 0.2) 12%, transparent 12%), 
+              radial-gradient(circle at 70% 70%, transparent 10%, rgba(0, 0, 0, 0.2) 10%, rgba(0, 0, 0, 0.2) 12%, transparent 12%),
+              radial-gradient(circle at 30% 70%, transparent 10%, rgba(0, 0, 0, 0.2) 10%, rgba(0, 0, 0, 0.2) 12%, transparent 12%),
+              radial-gradient(circle at 70% 30%, transparent 10%, rgba(0, 0, 0, 0.2) 10%, rgba(0, 0, 0, 0.2) 12%, transparent 12%),
+              radial-gradient(circle at 50% 50%, rgba(0, 0, 0, 0.3) 20%, transparent 21%);
+  background-size: 30px 30px;
+  transform: rotate(0deg);
+  animation: rotate 2s infinite linear;
+}
+
+.loading-trail {
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 100px;
+  height: 10px;
+  background: radial-gradient(ellipse at center, rgba(255, 192, 0, 0.5) 0%, rgba(255, 192, 0, 0) 70%);
+  border-radius: 50%;
+  filter: blur(3px);
+  animation: trail 1.5s infinite ease-in-out;
+}
+
+@keyframes bounce {
+  0%, 100% {
+    transform: translateY(0) rotateX(0deg) rotateY(0deg);
+  }
+  50% {
+    transform: translateY(40px) rotateX(180deg) rotateY(90deg);
+  }
+}
+
+@keyframes rotate {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes trail {
+  0%, 100% {
+    opacity: 0.2;
+    transform: translateX(-50%) scale(0.8);
+  }
+  50% {
+    opacity: 0.6;
+    transform: translateX(-50%) scale(1.2);
+  }
+}
+
+/* Loading text animation */
+.loading-text {
+  color: white;
+  font-size: 24px;
+  font-weight: bold;
+  letter-spacing: 3px;
+  margin-bottom: 20px;
+}
+
+.loading-text span {
+  display: inline-block;
+  animation: bounceText 1.2s infinite ease-in-out;
+}
+
+.loading-text span:nth-child(1) { animation-delay: 0.0s; }
+.loading-text span:nth-child(2) { animation-delay: 0.1s; }
+.loading-text span:nth-child(3) { animation-delay: 0.2s; }
+.loading-text span:nth-child(4) { animation-delay: 0.3s; }
+.loading-text span:nth-child(5) { animation-delay: 0.4s; }
+.loading-text span:nth-child(6) { animation-delay: 0.5s; }
+.loading-text span:nth-child(7) { animation-delay: 0.6s; }
+.loading-text span:nth-child(8) { animation-delay: 0.7s; }
+.loading-text span:nth-child(9) { animation-delay: 0.8s; }
+.loading-text span:nth-child(10) { animation-delay: 0.9s; }
+
+@keyframes bounceText {
+  0%, 100% {
+    transform: translateY(0);
+    color: white;
+  }
+  50% {
+    transform: translateY(-8px);
+    color: #FFC000;
+  }
+}
+
+/* Progress bar */
+.loader-progress {
+  width: 200px;
+  height: 4px;
+  background-color: rgba(255, 255, 255, 0.2);
+  border-radius: 2px;
+  overflow: hidden;
+  position: relative;
+}
+
+.progress-bar {
+  position: absolute;
+  top: 0;
+  left: 0;
+  height: 100%;
+  width: 0;
+  background-color: #FFC000;
+  animation: progress 2.3s cubic-bezier(0.65, 0.05, 0.36, 1) forwards;
+  box-shadow: 0 0 10px rgba(255, 192, 0, 0.7);
+}
+
+@keyframes progress {
+  0% {
+    width: 0;
+  }
+  60% {
+    width: 70%;
+  }
+  100% {
+    width: 100%;
+  }
+}
+
+/* Error Animation Styles */
+.error-animation {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  animation: fadeIn 0.3s ease-out;
+}
+
+.error-icon {
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  background-color: rgba(255, 255, 255, 0.1);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-bottom: 20px;
+  position: relative;
+  border: 2px solid #FFC000;
+  animation: errorPulse 1.5s infinite ease-in-out;
+}
+
+.error-x {
+  position: relative;
+  width: 40px;
+  height: 40px;
+}
+
+.error-x:before,
+.error-x:after {
+  content: '';
+  position: absolute;
+  width: 40px;
+  height: 5px;
+  background-color: #FFC000;
+  border-radius: 3px;
+  top: 50%;
+  left: 0;
+}
+
+.error-x:before {
+  transform: translateY(-50%) rotate(45deg);
+}
+
+.error-x:after {
+  transform: translateY(-50%) rotate(-45deg);
+}
+
+.error-message-animation {
+  color: white;
+  font-size: 22px;
+  text-align: center;
+  margin-bottom: 30px;
+  max-width: 280px;
+  animation: errorTextReveal 0.5s ease-out forwards;
+  opacity: 0;
+  transform: translateY(10px);
+}
+
+.retry-button {
+  background-color: #FFC000;
+  color: #1a237e;
+  padding: 12px 30px;
+  border-radius: 30px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+  animation: fadeInUp 0.5s ease-out 0.2s forwards;
+  opacity: 0;
+  transform: translateY(10px);
+}
+
+.retry-button:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 6px 12px rgba(0, 0, 0, 0.3);
+}
+
+.retry-button:active {
+  transform: translateY(-1px);
+  box-shadow: 0 3px 6px rgba(0, 0, 0, 0.2);
+}
+
+@keyframes errorPulse {
+  0%, 100% {
+    transform: scale(1);
+    box-shadow: 0 0 0 rgba(255, 192, 0, 0.5);
+  }
+  50% {
+    transform: scale(1.05);
+    box-shadow: 0 0 20px rgba(255, 192, 0, 0.7);
+  }
+}
+
+@keyframes errorTextReveal {
+  0% {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeInUp {
+  0% {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Mobile adjustments */
+@media screen and (max-width: 767px) {
+  .football-loader {
+    height: 100px;
+    width: 100px;
+  }
+  
+  .football {
+    width: 50px;
+    height: 50px;
+  }
+  
+  .loading-text {
+    font-size: 18px;
+  }
+  
+  .loader-progress {
+    width: 160px;
+  }
+  
+  .error-icon {
+    width: 70px;
+    height: 70px;
+  }
+  
+  .error-x {
+    width: 35px;
+    height: 35px;
+  }
+  
+  .error-x:before,
+  .error-x:after {
+    width: 35px;
+    height: 4px;
+  }
+  
+  .error-message-animation {
+    font-size: 18px;
+    max-width: 240px;
+  }
+  
+  .retry-button {
+    padding: 10px 24px;
+    font-size: 14px;
+  }
+}
+
+/* Add these styles to your Login.css file */
+.acufore-text {
+  color: rgba(255, 255, 255, 1);
+  font-weight: 600;
+  letter-spacing: 2px;
+  transition: color 0.3s ease, text-shadow 0.3s ease;
+  text-decoration: none; /* Remove underline from link */
+}
+
+.acufore-text:hover {
+  color: #FFC000;
+  cursor: pointer;
+  text-shadow: 0 0 8px rgba(255, 192, 0, 0.5);
+}

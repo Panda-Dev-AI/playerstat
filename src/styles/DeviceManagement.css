@@ -1,0 +1,2695 @@
+.device-management-content {
+  padding: 20px 0px 20px 0px;
+  width: 100%;
+  /* max-width: 1200px; */
+  margin: 0 auto;
+}
+.small-delete {
+  width: 22px;
+  height: 22px;
+  padding: 0;
+  font-size: 0.7rem;
+  border-radius: 6px;
+}
+
+.small-delete i {
+  font-size: 0.7rem;
+}
+.device-management-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+  /* padding: 0 20px; */
+}
+
+.devices-heading {
+  margin: 0;
+  font-size: 1.5rem;
+  color: #FFC000;
+  font-weight: 700;
+}
+
+.device-management-buttons {
+  display: flex;
+  gap: 15px;
+  align-items: center;
+}
+
+.add-device-button {
+  background-color: #1B2668;
+  color: white;
+  border: none;
+  padding: 10px 20px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 1rem;
+  transition: background-color 0.3s ease;
+}
+
+.add-device-button:hover {
+  background-color: #2a3a8f;
+}
+
+.device-cards-container {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 20px;
+  margin-top: 20px;
+}
+
+.device-card {
+  background-color: rgba(26, 33, 66, 0.8);
+  /* backdrop-filter: blur(30px); */
+  filter: brightness(1.15);
+  border-radius: 12px;
+  padding: 20px;
+  color: white;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+.device-card h3 {
+  margin: 0 0 10px 0;
+  font-size: 1.2rem;
+  color: white;
+}
+
+.device-card p {
+  margin: 6px 0;
+  color: #ffffff;
+}
+
+.assign-button,
+.unassign-button {
+  width: 100%;
+  padding: 8px 16px;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 0.9rem;
+  transition: background-color 0.3s ease;
+  margin-top: 0; /* removed extra top margin */
+}
+
+.assign-button {
+  background-color: #1B2668;
+  color: white;
+}
+
+.assign-button:hover {
+  background-color: #32408a;
+}
+
+.unassign-button {
+  background-color: #dc3545;
+  color: white;
+}
+
+.unassign-button:hover {
+  background-color: #ff4d4d;
+}
+
+.modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: rgba(0, 0, 0, 0.75);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+  /* backdrop-filter: blur(8px); */
+}
+
+.modal {
+  background: rgba(17, 17, 17, 0.95);
+  border-radius: 16px;
+  padding: 28px;
+  width: 90%;
+  max-width: 500px;
+  max-height: 85vh;
+  color: white;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  animation: modalFadeIn 0.3s ease-out;
+  overflow-y: auto;
+}
+
+@keyframes modalFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(-20px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+}
+
+.modal-header h2 {
+  margin: 0;
+}
+
+.modal-close-button {
+  background: #1B2668;
+  border: none;
+  color: white;
+  font-size: 1.1rem;
+  cursor: pointer;
+  border-radius: 50%;
+  width: 32px;
+  height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s ease;
+}
+
+.modal-close-button:hover {
+  background: #32408a;
+}
+
+.modal h2 {
+  margin: 0 0 20px 0;
+  color: white;
+}
+
+.modal input {
+  width: 100%;
+  padding: 10px;
+  /* margin-bottom: 20px; */
+  background-color: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 6px;
+  color: white;
+  font-size: 1rem;
+}
+
+.modal input:focus {
+  outline: none;
+  border-color: #1B2668;
+  box-shadow: 0 0 0 1px #1B2668;
+}
+
+/* Remove yellow autofill background */
+.modal input:-webkit-autofill,
+.modal input:-webkit-autofill:hover,
+.modal input:-webkit-autofill:focus,
+.modal input:-webkit-autofill:active {
+  -webkit-box-shadow: 0 0 0 30px rgba(17, 17, 17, 0.95) inset !important;
+  -webkit-text-fill-color: white !important;
+  transition: background-color 5000s ease-in-out 0s;
+}
+
+.modal-buttons {
+  display: flex;
+  gap: 12px;
+  justify-content: flex-end;
+  margin-top: 10px;
+}
+
+.modal button {
+  padding: 8px 16px;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 0.9rem;
+  transition: background-color 0.3s ease;
+}
+
+.modal button:first-child {
+  background-color: #1B2668;
+  color: white;
+}
+
+.modal button:first-child:hover {
+  background-color: #32408a;
+}
+
+.modal button:last-child {
+  background-color: #1B2668;
+  color: white;
+}
+
+.modal button:last-child:hover {
+  background-color: #32408a;
+}
+
+.player-list {
+  /* max-height: 300px; */
+  overflow-y: auto;
+  margin: 20px 0;
+  display: grid;
+  gap: 10px;
+  /* padding-right: 10px; */
+}
+
+.player-list::-webkit-scrollbar {
+  width: 6px;
+}
+
+.player-list::-webkit-scrollbar-track {
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 10px;
+}
+
+.player-list::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.2);
+  border-radius: 10px;
+}
+
+.player-list::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.3);
+}
+
+.player-item {
+  padding: 14px;
+  border-radius: 10px;
+  margin-bottom: 0;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-weight: 500;
+  position: relative;
+  overflow: hidden;
+}
+
+.player-item::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0;
+  height: 100%;
+  width: 4px;
+  opacity: 0;
+  transition: opacity 0.2s ease;
+}
+
+.player-item:hover::before {
+  opacity: 1;
+}
+
+/* Style for assigned players */
+.player-assigned {
+  background-color: rgba(220, 53, 69, 0.1);
+  opacity: 0.8;
+  cursor: not-allowed;
+}
+
+.player-assigned:hover {
+  background-color: rgba(220, 53, 69, 0.15);
+  transform: none;
+}
+
+.player-assigned:hover::before {
+  opacity: 0;
+}
+
+/* Style for unassigned players */
+.player-unassigned {
+  background-color: transparent;
+}
+
+.player-unassigned:hover {
+  background-color: rgba(255, 255, 255, 0.1);
+}
+
+.player-unassigned::before {
+  background-color: #1B2668;
+}
+
+.player-name {
+  font-weight: 500;
+  color: #FFF;
+  flex: 1;
+}
+
+/* Assign player button */
+.assign-player-button {
+  background-color: #1B2668;
+  color: white;
+  border: none;
+  padding: 6px 12px;
+  border-radius: 5px;
+  cursor: pointer;
+  font-size: 0.85rem;
+  font-weight: 500;
+  transition: all 0.2s ease;
+}
+
+.assign-player-button:hover {
+  background-color: #32408a;
+  transform: scale(1.05);
+}
+
+.assigned-badge {
+  background-color: rgba(220, 53, 69, 0.2);
+  color: #ffC0C0;
+  padding: 4px 10px;
+  border-radius: 6px;
+  font-size: 0.75rem;
+  font-weight: 500;
+  margin-left: 10px;
+}
+
+.error-message {
+  background-color: rgba(220, 53, 69, 0.1);
+  color: #dc3545;
+  padding: 10px;
+  border-radius: 6px;
+  margin-bottom: 20px;
+  border: 1px solid rgba(220, 53, 69, 0.2);
+}
+
+.device-card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start; /* changed from center to top-align title and controls */
+  margin-bottom: 10px;
+}
+
+/* helper containers inside header (wrap existing markup or add these classes in markup) */
+.device-card-header .left {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.device-card-header .left h3 {
+  margin: 0;
+  font-size: 1.15rem;
+  color: #FFC000;
+  font-weight: 700;
+}
+
+/* right side: stack toggle/delete horizontally on top and status badge below */
+.device-card-header .right {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 8px;
+}
+
+/* row for small control icons (toggle + delete) */
+.device-card-header .right .control-row {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+
+/* adjust existing delete button to better fit the stacked layout */
+.delete-button,
+.small-delete {
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  font-size: 0.8rem;
+  border-radius: 6px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* status badge (ENABLED / DISABLED) */
+.status-badge {
+  background-color: #FFC000;
+  color: #1B2668;
+  font-weight: 700;
+  font-size: 0.78rem;
+  padding: 4px 8px;
+  border-radius: 6px;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.12);
+}
+
+/* ensure device-actions still lays out inline items where used elsewhere */
+.device-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.training-button {
+  padding: 8px 14px;
+  border-radius: 6px;
+  border: none;
+  background-color: #1B2668;
+  color: white;
+  cursor: pointer;
+  font-size: 0.9rem;
+}
+
+.training-button:hover {
+  background-color: #2563eb;
+}
+
+.modal-error-message {
+  background-color: rgba(220, 38, 38, 0.1);
+  color: #dc2626;
+  padding: 10px;
+  border-radius: 6px;
+  margin-bottom: 15px;
+  font-size: 0.9rem;
+  border: 1px solid rgba(220, 38, 38, 0.2);
+  display: flex;
+  align-items: center;
+}
+
+.modal-error-message::before {
+  content: "\f071";
+  font-family: "Font Awesome 5 Free";
+  font-weight: 900;
+  margin-right: 8px;
+}
+
+.back-button {
+  background-color: #1B2668;
+  color: white;
+  border: none;
+  padding: 10px 20px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 1rem;
+  transition: background-color 0.3s ease;
+}
+
+.back-button:hover {
+  background-color: #2a3a8f;
+}
+
+.dm-loading {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 200px;
+  color: #ffffff;
+}
+
+.dm-loading-spinner {
+  width: 40px;
+  height: 40px;
+  border: 3px solid rgba(255, 255, 255, 0.1);
+  border-radius: 50%;
+  border-top-color: #E77B00;
+  animation: spin 1s ease-in-out infinite;
+  margin-bottom: 1rem;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.dm-error {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 200px;
+  color: #ff4d4d;
+  text-align: center;
+  padding: 2rem;
+}
+
+.dm-retry-button {
+  margin-top: 1rem;
+  padding: 0.5rem 2rem;
+  background-color: #E77B00;
+  border: none;
+  border-radius: 4px;
+  color: white;
+  cursor: pointer;
+  font-size: 1rem;
+  transition: background-color 0.2s;
+}
+
+.dm-retry-button:hover {
+  background-color: #ff8c00;
+}
+
+.device-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.training-button {
+  padding: 8px 14px;
+  border-radius: 6px;
+  border: none;
+  background-color: #1B2668;
+  color: white;
+  cursor: pointer;
+  font-size: 0.9rem;
+}
+
+.training-button:hover {
+  background-color: #2563eb;
+}
+
+/* Modal buttons: Cancel (secondary) and Add (primary) */
+.modal-buttons .cancel-button {
+  background-color: #2a3a8f;
+  color: white;
+  border: none;
+  padding: 8px 16px;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.modal-buttons .cancel-button:hover {
+  background-color: #3b4fae;
+}
+
+.modal-buttons .add-button {
+  background-color: #1B2668;
+  color: white;
+  border: none;
+  padding: 8px 16px;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.modal-buttons .add-button:hover {
+  background-color: #32408a;
+}
+
+/* Ensure the horizontal divider and the area above buttons stay consistent across cards */
+.device-card > .device-card-header + p,
+.device-card > .device-card-header + .info,
+.device-card .device-info,
+.device-card .device-card-body {
+  /* make the info area take available space so the divider sits consistently */
+  flex: 1 1 auto;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  gap: 8px;
+}
+
+/* container for bottom buttons: push to card bottom and reduce gap */
+.device-card-buttons {
+  margin-top: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+/* normalize any <hr> used as the divider */
+.device-card hr,
+.device-card .divider {
+  border: 0;
+  height: 1px;
+  background: rgba(255,255,255,0.08);
+  margin: 10px 0; /* tightened spacing */
+  width: 100%;
+  align-self: stretch;
+}
+
+/* keep paragraph spacing predictable above the divider */
+.device-card p {
+  margin: 6px 0;
+  color: #ffffff;
+}
+
+/* Add New Device input group (PM / TM prefix + numeric input) */
+.add-device-input-group {
+  display: flex;
+  align-items: center;
+  gap: 0;
+  margin-top: 8px;
+}
+
+/* prefix box (clickable) */
+.add-device-input-group .input-prefix {
+  background: #e8eefc;        /* light block as in screenshot */
+  color: #1B2668;
+  font-weight: 800;
+  padding: 10px 14px;
+  border-top-left-radius: 8px;
+  border-bottom-left-radius: 8px;
+  border: 1px solid rgba(255,255,255,0.06);
+  border-right: none;
+  min-width: 54px;
+  text-align: center;
+  cursor: pointer;
+  user-select: none;
+}
+
+/* input next to prefix */
+.add-device-input-group input {
+  flex: 1;
+  padding: 10px 14px;
+  border-radius: 0 8px 8px 0;
+  border: 1px solid rgba(255,255,255,0.06);
+  background-color: rgba(255,255,255,0.03);
+  color: white;
+  font-size: 1rem;
+  outline: none;
+}
+
+/* ensure placeholder is visible on dark modal */
+.add-device-input-group input::placeholder {
+  color: rgba(255,255,255,0.45);
+}
+
+/* small hover/focus affordances */
+.add-device-input-group .input-prefix:hover,
+.add-device-input-group input:focus {
+  box-shadow: 0 0 0 2px rgba(27,38,104,0.12);
+  border-color: rgba(27,38,104,0.15);
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .device-cards-container {
+    grid-template-columns: 1fr;
+  }
+
+  .modal {
+    width: 95%;
+    padding: 16px;
+  }
+
+  .device-management-header {
+    flex-direction: column;
+    gap: 12px;
+    padding: 12px;
+    margin-bottom: 20px;
+    border-radius: 8px;
+  }
+
+  .devices-heading {
+    font-size: 1.2rem;
+    width: 100%;
+  }
+
+  .device-management-buttons {
+    flex-direction: column;
+    width: 100%;
+    gap: 8px;
+  }
+
+  .back-button,
+  .add-device-button {
+    width: 100%;
+    justify-content: center;
+    padding: 12px;
+    font-size: 0.9rem;
+    font-weight: 600;
+  }
+}
+
+/* Additional styles for very small screens */
+@media (max-width: 480px) {
+  .device-management-header {
+    padding: 10px;
+    gap: 10px;
+  }
+
+  .devices-heading {
+    font-size: 1.1rem;
+  }
+
+  .back-button,
+  .add-device-button {
+    padding: 10px;
+    font-size: 0.85rem;
+  }
+}
+
+.modal-subtitle {
+  color: rgba(255, 255, 255, 0.7);
+  margin: 5px 0 10px 0;
+  font-size: 0.95rem;
+}
+
+.highlight {
+  color: #FFC000;
+  font-weight: 600;
+}
+
+.no-players-message {
+  padding: 20px;
+  text-align: center;
+  color: rgba(255, 255, 255, 0.5);
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 8px;
+  font-style: italic;
+}
+
+.modal::-webkit-scrollbar {
+  width: 6px;
+}
+
+.modal::-webkit-scrollbar-track {
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 10px;
+}
+
+.modal::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.2);
+  border-radius: 10px;
+}
+
+.modal::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.3);
+}
+
+.delete-confirm-modal {
+  background: rgba(17, 17, 17, 0.95);
+  border-radius: 16px;
+  padding: 28px;
+  width: 90%;
+  max-width: 450px;
+  color: white;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  animation: modalFadeIn 0.3s ease-out;
+}
+
+.delete-confirm-content {
+  text-align: center;
+  margin: 20px 0;
+}
+
+.delete-warning-icon {
+  font-size: 3rem;
+  color: #FFC000;
+  margin-bottom: 20px;
+}
+
+.delete-warning {
+  color: #dc2626;
+  font-style: italic;
+  font-size: 0.9rem;
+  margin-top: 15px;
+}
+
+.delete-confirm-buttons {
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+  margin-top: 30px;
+}
+
+.delete-confirm-button {
+  background-color: #dc2626;
+  color: white;
+  border: none;
+  padding: 10px 20px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: 500;
+  transition: background-color 0.3s ease;
+}
+
+.delete-confirm-button:hover {
+  background-color: #ef4444;
+}
+
+.delete-cancel-button {
+  background-color: #1B2668;
+  color: white;
+  border: none;
+  padding: 10px 20px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: 500;
+  transition: background-color 0.3s ease;
+}
+
+.delete-cancel-button:hover {
+  background-color: #32408a;
+}
+
+.unassign-confirm-modal {
+  background: rgba(17, 17, 17, 0.95);
+  border-radius: 16px;
+  padding: 28px;
+  width: 90%;
+  max-width: 450px;
+  color: white;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  animation: modalFadeIn 0.3s ease-out;
+}
+
+.unassign-confirm-content {
+  text-align: center;
+  margin: 20px 0;
+}
+
+.unassign-warning-icon {
+  font-size: 3rem;
+  color: #FFC000;
+  margin-bottom: 20px;
+}
+
+.unassign-confirm-buttons {
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+  margin-top: 30px;
+}
+
+.unassign-confirm-button {
+  background-color: #dc3545;
+  color: white;
+  border: none;
+  padding: 10px 20px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: 500;
+  transition: background-color 0.3s ease;
+}
+
+.unassign-confirm-button:hover {
+  background-color: #ff4d4d;
+}
+
+.unassign-cancel-button {
+  background-color: #1B2668;
+  color: white;
+  border: none;
+  padding: 10px 20px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: 500;
+  transition: background-color 0.3s ease;
+}
+
+.unassign-cancel-button:hover {
+  background-color: #32408a;
+}
+
+.success-message {
+  background-color: rgba(22, 163, 74, 0.1);
+  color: #16a34a;
+  padding: 12px 15px;
+  border-radius: 6px;
+  margin-bottom: 20px;
+  border: 1px solid rgba(22, 163, 74, 0.2);
+  display: flex;
+  align-items: center;
+  animation: fadeInSlide 0.3s ease-out;
+}
+
+.success-message::before {
+  content: "\f058";
+  font-family: "Font Awesome 5 Free";
+  font-weight: 900;
+  margin-right: 10px;
+  font-size: 1.2rem;
+}
+
+@keyframes fadeInSlide {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.device-card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start; /* changed from center to top-align title and controls */
+  margin-bottom: 10px;
+}
+
+/* helper containers inside header (wrap existing markup or add these classes in markup) */
+.device-card-header .left {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.device-card-header .left h3 {
+  margin: 0;
+  font-size: 1.15rem;
+  color: #FFC000;
+  font-weight: 700;
+}
+
+/* right side: stack toggle/delete horizontally on top and status badge below */
+.device-card-header .right {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 8px;
+}
+
+/* row for small control icons (toggle + delete) */
+.device-card-header .right .control-row {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+
+/* adjust existing delete button to better fit the stacked layout */
+.delete-button,
+.small-delete {
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  font-size: 0.8rem;
+  border-radius: 6px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* status badge (ENABLED / DISABLED) */
+.status-badge {
+  background-color: #FFC000;
+  color: #1B2668;
+  font-weight: 700;
+  font-size: 0.78rem;
+  padding: 4px 8px;
+  border-radius: 6px;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.12);
+}
+
+/* ensure device-actions still lays out inline items where used elsewhere */
+.device-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.training-button {
+  padding: 8px 14px;
+  border-radius: 6px;
+  border: none;
+  background-color: #1B2668;
+  color: white;
+  cursor: pointer;
+  font-size: 0.9rem;
+}
+
+.training-button:hover {
+  background-color: #2563eb;
+}
+
+.modal-error-message {
+  background-color: rgba(220, 38, 38, 0.1);
+  color: #dc2626;
+  padding: 10px;
+  border-radius: 6px;
+  margin-bottom: 15px;
+  font-size: 0.9rem;
+  border: 1px solid rgba(220, 38, 38, 0.2);
+  display: flex;
+  align-items: center;
+}
+
+.modal-error-message::before {
+  content: "\f071";
+  font-family: "Font Awesome 5 Free";
+  font-weight: 900;
+  margin-right: 8px;
+}
+
+.back-button {
+  background-color: #1B2668;
+  color: white;
+  border: none;
+  padding: 10px 20px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 1rem;
+  transition: background-color 0.3s ease;
+}
+
+.back-button:hover {
+  background-color: #2a3a8f;
+}
+
+.dm-loading {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 200px;
+  color: #ffffff;
+}
+
+.dm-loading-spinner {
+  width: 40px;
+  height: 40px;
+  border: 3px solid rgba(255, 255, 255, 0.1);
+  border-radius: 50%;
+  border-top-color: #E77B00;
+  animation: spin 1s ease-in-out infinite;
+  margin-bottom: 1rem;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.dm-error {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 200px;
+  color: #ff4d4d;
+  text-align: center;
+  padding: 2rem;
+}
+
+.dm-retry-button {
+  margin-top: 1rem;
+  padding: 0.5rem 2rem;
+  background-color: #E77B00;
+  border: none;
+  border-radius: 4px;
+  color: white;
+  cursor: pointer;
+  font-size: 1rem;
+  transition: background-color 0.2s;
+}
+
+.dm-retry-button:hover {
+  background-color: #ff8c00;
+}
+
+.device-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.training-button {
+  padding: 8px 14px;
+  border-radius: 6px;
+  border: none;
+  background-color: #1B2668;
+  color: white;
+  cursor: pointer;
+  font-size: 0.9rem;
+}
+
+.training-button:hover {
+  background-color: #2563eb;
+}
+
+/* Modal buttons: Cancel (secondary) and Add (primary) */
+.modal-buttons .cancel-button {
+  background-color: #2a3a8f;
+  color: white;
+  border: none;
+  padding: 8px 16px;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.modal-buttons .cancel-button:hover {
+  background-color: #3b4fae;
+}
+
+.modal-buttons .add-button {
+  background-color: #1B2668;
+  color: white;
+  border: none;
+  padding: 8px 16px;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.modal-buttons .add-button:hover {
+  background-color: #32408a;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .device-cards-container {
+    grid-template-columns: 1fr;
+  }
+
+  .modal {
+    width: 95%;
+    padding: 16px;
+  }
+
+  .device-management-header {
+    flex-direction: column;
+    gap: 12px;
+    padding: 12px;
+    margin-bottom: 20px;
+    border-radius: 8px;
+  }
+
+  .devices-heading {
+    font-size: 1.2rem;
+    width: 100%;
+  }
+
+  .device-management-buttons {
+    flex-direction: column;
+    width: 100%;
+    gap: 8px;
+  }
+
+  .back-button,
+  .add-device-button {
+    width: 100%;
+    justify-content: center;
+    padding: 12px;
+    font-size: 0.9rem;
+    font-weight: 600;
+  }
+}
+
+/* Additional styles for very small screens */
+@media (max-width: 480px) {
+  .device-management-header {
+    padding: 10px;
+    gap: 10px;
+  }
+
+  .devices-heading {
+    font-size: 1.1rem;
+  }
+
+  .back-button,
+  .add-device-button {
+    padding: 10px;
+    font-size: 0.85rem;
+  }
+}
+
+.modal-subtitle {
+  color: rgba(255, 255, 255, 0.7);
+  margin: 5px 0 10px 0;
+  font-size: 0.95rem;
+}
+
+.highlight {
+  color: #FFC000;
+  font-weight: 600;
+}
+
+.no-players-message {
+  padding: 20px;
+  text-align: center;
+  color: rgba(255, 255, 255, 0.5);
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 8px;
+  font-style: italic;
+}
+
+.modal::-webkit-scrollbar {
+  width: 6px;
+}
+
+.modal::-webkit-scrollbar-track {
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 10px;
+}
+
+.modal::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.2);
+  border-radius: 10px;
+}
+
+.modal::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.3);
+}
+
+.delete-confirm-modal {
+  background: rgba(17, 17, 17, 0.95);
+  border-radius: 16px;
+  padding: 28px;
+  width: 90%;
+  max-width: 450px;
+  color: white;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  animation: modalFadeIn 0.3s ease-out;
+}
+
+.delete-confirm-content {
+  text-align: center;
+  margin: 20px 0;
+}
+
+.delete-warning-icon {
+  font-size: 3rem;
+  color: #FFC000;
+  margin-bottom: 20px;
+}
+
+.delete-warning {
+  color: #dc2626;
+  font-style: italic;
+  font-size: 0.9rem;
+  margin-top: 15px;
+}
+
+.delete-confirm-buttons {
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+  margin-top: 30px;
+}
+
+.delete-confirm-button {
+  background-color: #dc2626;
+  color: white;
+  border: none;
+  padding: 10px 20px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: 500;
+  transition: background-color 0.3s ease;
+}
+
+.delete-confirm-button:hover {
+  background-color: #ef4444;
+}
+
+.delete-cancel-button {
+  background-color: #1B2668;
+  color: white;
+  border: none;
+  padding: 10px 20px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: 500;
+  transition: background-color 0.3s ease;
+}
+
+.delete-cancel-button:hover {
+  background-color: #32408a;
+}
+
+.unassign-confirm-modal {
+  background: rgba(17, 17, 17, 0.95);
+  border-radius: 16px;
+  padding: 28px;
+  width: 90%;
+  max-width: 450px;
+  color: white;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  animation: modalFadeIn 0.3s ease-out;
+}
+
+.unassign-confirm-content {
+  text-align: center;
+  margin: 20px 0;
+}
+
+.unassign-warning-icon {
+  font-size: 3rem;
+  color: #FFC000;
+  margin-bottom: 20px;
+}
+
+.unassign-confirm-buttons {
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+  margin-top: 30px;
+}
+
+.unassign-confirm-button {
+  background-color: #dc3545;
+  color: white;
+  border: none;
+  padding: 10px 20px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: 500;
+  transition: background-color 0.3s ease;
+}
+
+.unassign-confirm-button:hover {
+  background-color: #ff4d4d;
+}
+
+.unassign-cancel-button {
+  background-color: #1B2668;
+  color: white;
+  border: none;
+  padding: 10px 20px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: 500;
+  transition: background-color 0.3s ease;
+}
+
+.unassign-cancel-button:hover {
+  background-color: #32408a;
+}
+
+.success-message {
+  background-color: rgba(22, 163, 74, 0.1);
+  color: #16a34a;
+  padding: 12px 15px;
+  border-radius: 6px;
+  margin-bottom: 20px;
+  border: 1px solid rgba(22, 163, 74, 0.2);
+  display: flex;
+  align-items: center;
+  animation: fadeInSlide 0.3s ease-out;
+}
+
+.success-message::before {
+  content: "\f058";
+  font-family: "Font Awesome 5 Free";
+  font-weight: 900;
+  margin-right: 10px;
+  font-size: 1.2rem;
+}
+
+@keyframes fadeInSlide {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Add New Device input group (PM / TM prefix + numeric input) */
+.add-device-input-group {
+  display: flex;
+  align-items: center;
+  gap: 0;
+  margin-top: 8px;
+}
+
+/* prefix box (clickable) */
+.add-device-input-group .input-prefix {
+  background: #e8eefc;        /* light block as in screenshot */
+  color: #1B2668;
+  font-weight: 800;
+  padding: 10px 14px;
+  border-top-left-radius: 8px;
+  border-bottom-left-radius: 8px;
+  border: 1px solid rgba(255,255,255,0.06);
+  border-right: none;
+  min-width: 54px;
+  text-align: center;
+  cursor: pointer;
+  user-select: none;
+}
+
+/* input next to prefix */
+.add-device-input-group input {
+  flex: 1;
+  padding: 10px 14px;
+  border-radius: 0 8px 8px 0;
+  border: 1px solid rgba(255,255,255,0.06);
+  background-color: rgba(255,255,255,0.03);
+  color: white;
+  font-size: 1rem;
+  outline: none;
+}
+
+/* ensure placeholder is visible on dark modal */
+.add-device-input-group input::placeholder {
+  color: rgba(255,255,255,0.45);
+}
+
+/* small hover/focus affordances */
+.add-device-input-group .input-prefix:hover,
+.add-device-input-group input:focus {
+  box-shadow: 0 0 0 2px rgba(27,38,104,0.12);
+  border-color: rgba(27,38,104,0.15);
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .device-cards-container {
+    grid-template-columns: 1fr;
+  }
+
+  .modal {
+    width: 95%;
+    padding: 16px;
+  }
+
+  .device-management-header {
+    flex-direction: column;
+    gap: 12px;
+    padding: 12px;
+    margin-bottom: 20px;
+    border-radius: 8px;
+  }
+
+  .devices-heading {
+    font-size: 1.2rem;
+    width: 100%;
+  }
+
+  .device-management-buttons {
+    flex-direction: column;
+    width: 100%;
+    gap: 8px;
+  }
+
+  .back-button,
+  .add-device-button {
+    width: 100%;
+    justify-content: center;
+    padding: 12px;
+    font-size: 0.9rem;
+    font-weight: 600;
+  }
+}
+
+/* Additional styles for very small screens */
+@media (max-width: 480px) {
+  .device-management-header {
+    padding: 10px;
+    gap: 10px;
+  }
+
+  .devices-heading {
+    font-size: 1.1rem;
+  }
+
+  .back-button,
+  .add-device-button {
+    padding: 10px;
+    font-size: 0.85rem;
+  }
+}
+
+.modal-subtitle {
+  color: rgba(255, 255, 255, 0.7);
+  margin: 5px 0 10px 0;
+  font-size: 0.95rem;
+}
+
+.highlight {
+  color: #FFC000;
+  font-weight: 600;
+}
+
+.no-players-message {
+  padding: 20px;
+  text-align: center;
+  color: rgba(255, 255, 255, 0.5);
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 8px;
+  font-style: italic;
+}
+
+.modal::-webkit-scrollbar {
+  width: 6px;
+}
+
+.modal::-webkit-scrollbar-track {
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 10px;
+}
+
+.modal::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.2);
+  border-radius: 10px;
+}
+
+.modal::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.3);
+}
+
+.delete-confirm-modal {
+  background: rgba(17, 17, 17, 0.95);
+  border-radius: 16px;
+  padding: 28px;
+  width: 90%;
+  max-width: 450px;
+  color: white;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  animation: modalFadeIn 0.3s ease-out;
+}
+
+.delete-confirm-content {
+  text-align: center;
+  margin: 20px 0;
+}
+
+.delete-warning-icon {
+  font-size: 3rem;
+  color: #FFC000;
+  margin-bottom: 20px;
+}
+
+.delete-warning {
+  color: #dc2626;
+  font-style: italic;
+  font-size: 0.9rem;
+  margin-top: 15px;
+}
+
+.delete-confirm-buttons {
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+  margin-top: 30px;
+}
+
+.delete-confirm-button {
+  background-color: #dc2626;
+  color: white;
+  border: none;
+  padding: 10px 20px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: 500;
+  transition: background-color 0.3s ease;
+}
+
+.delete-confirm-button:hover {
+  background-color: #ef4444;
+}
+
+.delete-cancel-button {
+  background-color: #1B2668;
+  color: white;
+  border: none;
+  padding: 10px 20px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: 500;
+  transition: background-color 0.3s ease;
+}
+
+.delete-cancel-button:hover {
+  background-color: #32408a;
+}
+
+.unassign-confirm-modal {
+  background: rgba(17, 17, 17, 0.95);
+  border-radius: 16px;
+  padding: 28px;
+  width: 90%;
+  max-width: 450px;
+  color: white;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  animation: modalFadeIn 0.3s ease-out;
+}
+
+.unassign-confirm-content {
+  text-align: center;
+  margin: 20px 0;
+}
+
+.unassign-warning-icon {
+  font-size: 3rem;
+  color: #FFC000;
+  margin-bottom: 20px;
+}
+
+.unassign-confirm-buttons {
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+  margin-top: 30px;
+}
+
+.unassign-confirm-button {
+  background-color: #dc3545;
+  color: white;
+  border: none;
+  padding: 10px 20px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: 500;
+  transition: background-color 0.3s ease;
+}
+
+.unassign-confirm-button:hover {
+  background-color: #ff4d4d;
+}
+
+.unassign-cancel-button {
+  background-color: #1B2668;
+  color: white;
+  border: none;
+  padding: 10px 20px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: 500;
+  transition: background-color 0.3s ease;
+}
+
+.unassign-cancel-button:hover {
+  background-color: #32408a;
+}
+
+.success-message {
+  background-color: rgba(22, 163, 74, 0.1);
+  color: #16a34a;
+  padding: 12px 15px;
+  border-radius: 6px;
+  margin-bottom: 20px;
+  border: 1px solid rgba(22, 163, 74, 0.2);
+  display: flex;
+  align-items: center;
+  animation: fadeInSlide 0.3s ease-out;
+}
+
+.success-message::before {
+  content: "\f058";
+  font-family: "Font Awesome 5 Free";
+  font-weight: 900;
+  margin-right: 10px;
+  font-size: 1.2rem;
+}
+
+@keyframes fadeInSlide {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.device-card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start; /* changed from center to top-align title and controls */
+  margin-bottom: 10px;
+}
+
+/* helper containers inside header (wrap existing markup or add these classes in markup) */
+.device-card-header .left {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.device-card-header .left h3 {
+  margin: 0;
+  font-size: 1.15rem;
+  color: #FFC000;
+  font-weight: 700;
+}
+
+/* right side: stack toggle/delete horizontally on top and status badge below */
+.device-card-header .right {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 8px;
+}
+
+/* row for small control icons (toggle + delete) */
+.device-card-header .right .control-row {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+
+/* adjust existing delete button to better fit the stacked layout */
+.delete-button,
+.small-delete {
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  font-size: 0.8rem;
+  border-radius: 6px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* status badge (ENABLED / DISABLED) */
+.status-badge {
+  background-color: #FFC000;
+  color: #1B2668;
+  font-weight: 700;
+  font-size: 0.78rem;
+  padding: 4px 8px;
+  border-radius: 6px;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.12);
+}
+
+/* ensure device-actions still lays out inline items where used elsewhere */
+.device-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.training-button {
+  padding: 8px 14px;
+  border-radius: 6px;
+  border: none;
+  background-color: #1B2668;
+  color: white;
+  cursor: pointer;
+  font-size: 0.9rem;
+}
+
+.training-button:hover {
+  background-color: #2563eb;
+}
+
+.modal-error-message {
+  background-color: rgba(220, 38, 38, 0.1);
+  color: #dc2626;
+  padding: 10px;
+  border-radius: 6px;
+  margin-bottom: 15px;
+  font-size: 0.9rem;
+  border: 1px solid rgba(220, 38, 38, 0.2);
+  display: flex;
+  align-items: center;
+}
+
+.modal-error-message::before {
+  content: "\f071";
+  font-family: "Font Awesome 5 Free";
+  font-weight: 900;
+  margin-right: 8px;
+}
+
+.back-button {
+  background-color: #1B2668;
+  color: white;
+  border: none;
+  padding: 10px 20px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 1rem;
+  transition: background-color 0.3s ease;
+}
+
+.back-button:hover {
+  background-color: #2a3a8f;
+}
+
+.dm-loading {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 200px;
+  color: #ffffff;
+}
+
+.dm-loading-spinner {
+  width: 40px;
+  height: 40px;
+  border: 3px solid rgba(255, 255, 255, 0.1);
+  border-radius: 50%;
+  border-top-color: #E77B00;
+  animation: spin 1s ease-in-out infinite;
+  margin-bottom: 1rem;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.dm-error {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 200px;
+  color: #ff4d4d;
+  text-align: center;
+  padding: 2rem;
+}
+
+.dm-retry-button {
+  margin-top: 1rem;
+  padding: 0.5rem 2rem;
+  background-color: #E77B00;
+  border: none;
+  border-radius: 4px;
+  color: white;
+  cursor: pointer;
+  font-size: 1rem;
+  transition: background-color 0.2s;
+}
+
+.dm-retry-button:hover {
+  background-color: #ff8c00;
+}
+
+.device-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.training-button {
+  padding: 8px 14px;
+  border-radius: 6px;
+  border: none;
+  background-color: #1B2668;
+  color: white;
+  cursor: pointer;
+  font-size: 0.9rem;
+}
+
+.training-button:hover {
+  background-color: #2563eb;
+}
+
+/* Modal buttons: Cancel (secondary) and Add (primary) */
+.modal-buttons .cancel-button {
+  background-color: #2a3a8f;
+  color: white;
+  border: none;
+  padding: 8px 16px;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.modal-buttons .cancel-button:hover {
+  background-color: #3b4fae;
+}
+
+.modal-buttons .add-button {
+  background-color: #1B2668;
+  color: white;
+  border: none;
+  padding: 8px 16px;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.modal-buttons .add-button:hover {
+  background-color: #32408a;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .device-cards-container {
+    grid-template-columns: 1fr;
+  }
+
+  .modal {
+    width: 95%;
+    padding: 16px;
+  }
+
+  .device-management-header {
+    flex-direction: column;
+    gap: 12px;
+    padding: 12px;
+    margin-bottom: 20px;
+    border-radius: 8px;
+  }
+
+  .devices-heading {
+    font-size: 1.2rem;
+    width: 100%;
+  }
+
+  .device-management-buttons {
+    flex-direction: column;
+    width: 100%;
+    gap: 8px;
+  }
+
+  .back-button,
+  .add-device-button {
+    width: 100%;
+    justify-content: center;
+    padding: 12px;
+    font-size: 0.9rem;
+    font-weight: 600;
+  }
+}
+
+/* Additional styles for very small screens */
+@media (max-width: 480px) {
+  .device-management-header {
+    padding: 10px;
+    gap: 10px;
+  }
+
+  .devices-heading {
+    font-size: 1.1rem;
+  }
+
+  .back-button,
+  .add-device-button {
+    padding: 10px;
+    font-size: 0.85rem;
+  }
+}
+
+.modal-subtitle {
+  color: rgba(255, 255, 255, 0.7);
+  margin: 5px 0 10px 0;
+  font-size: 0.95rem;
+}
+
+.highlight {
+  color: #FFC000;
+  font-weight: 600;
+}
+
+.no-players-message {
+  padding: 20px;
+  text-align: center;
+  color: rgba(255, 255, 255, 0.5);
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 8px;
+  font-style: italic;
+}
+
+.modal::-webkit-scrollbar {
+  width: 6px;
+}
+
+.modal::-webkit-scrollbar-track {
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 10px;
+}
+
+.modal::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.2);
+  border-radius: 10px;
+}
+
+.modal::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.3);
+}
+
+.delete-confirm-modal {
+  background: rgba(17, 17, 17, 0.95);
+  border-radius: 16px;
+  padding: 28px;
+  width: 90%;
+  max-width: 450px;
+  color: white;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  animation: modalFadeIn 0.3s ease-out;
+}
+
+.delete-confirm-content {
+  text-align: center;
+  margin: 20px 0;
+}
+
+.delete-warning-icon {
+  font-size: 3rem;
+  color: #FFC000;
+  margin-bottom: 20px;
+}
+
+.delete-warning {
+  color: #dc2626;
+  font-style: italic;
+  font-size: 0.9rem;
+  margin-top: 15px;
+}
+
+.delete-confirm-buttons {
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+  margin-top: 30px;
+}
+
+.delete-confirm-button {
+  background-color: #dc2626;
+  color: white;
+  border: none;
+  padding: 10px 20px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: 500;
+  transition: background-color 0.3s ease;
+}
+
+.delete-confirm-button:hover {
+  background-color: #ef4444;
+}
+
+.delete-cancel-button {
+  background-color: #1B2668;
+  color: white;
+  border: none;
+  padding: 10px 20px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: 500;
+  transition: background-color 0.3s ease;
+}
+
+.delete-cancel-button:hover {
+  background-color: #32408a;
+}
+
+.unassign-confirm-modal {
+  background: rgba(17, 17, 17, 0.95);
+  border-radius: 16px;
+  padding: 28px;
+  width: 90%;
+  max-width: 450px;
+  color: white;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  animation: modalFadeIn 0.3s ease-out;
+}
+
+.unassign-confirm-content {
+  text-align: center;
+  margin: 20px 0;
+}
+
+.unassign-warning-icon {
+  font-size: 3rem;
+  color: #FFC000;
+  margin-bottom: 20px;
+}
+
+.unassign-confirm-buttons {
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+  margin-top: 30px;
+}
+
+.unassign-confirm-button {
+  background-color: #dc3545;
+  color: white;
+  border: none;
+  padding: 10px 20px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: 500;
+  transition: background-color 0.3s ease;
+}
+
+.unassign-confirm-button:hover {
+  background-color: #ff4d4d;
+}
+
+.unassign-cancel-button {
+  background-color: #1B2668;
+  color: white;
+  border: none;
+  padding: 10px 20px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: 500;
+  transition: background-color 0.3s ease;
+}
+
+.unassign-cancel-button:hover {
+  background-color: #32408a;
+}
+
+.success-message {
+  background-color: rgba(22, 163, 74, 0.1);
+  color: #16a34a;
+  padding: 12px 15px;
+  border-radius: 6px;
+  margin-bottom: 20px;
+  border: 1px solid rgba(22, 163, 74, 0.2);
+  display: flex;
+  align-items: center;
+  animation: fadeInSlide 0.3s ease-out;
+}
+
+.success-message::before {
+  content: "\f058";
+  font-family: "Font Awesome 5 Free";
+  font-weight: 900;
+  margin-right: 10px;
+  font-size: 1.2rem;
+}
+
+@keyframes fadeInSlide {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.device-card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start; /* changed from center to top-align title and controls */
+  margin-bottom: 10px;
+}
+
+/* helper containers inside header (wrap existing markup or add these classes in markup) */
+.device-card-header .left {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.device-card-header .left h3 {
+  margin: 0;
+  font-size: 1.15rem;
+  color: #FFC000;
+  font-weight: 700;
+}
+
+/* right side: stack toggle/delete horizontally on top and status badge below */
+.device-card-header .right {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 8px;
+}
+
+/* row for small control icons (toggle + delete) */
+.device-card-header .right .control-row {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+
+/* adjust existing delete button to better fit the stacked layout */
+.delete-button,
+.small-delete {
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  font-size: 0.8rem;
+  border-radius: 6px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* status badge (ENABLED / DISABLED) */
+.status-badge {
+  background-color: #FFC000;
+  color: #1B2668;
+  font-weight: 700;
+  font-size: 0.78rem;
+  padding: 4px 8px;
+  border-radius: 6px;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.12);
+}
+
+/* ensure device-actions still lays out inline items where used elsewhere */
+.device-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.training-button {
+  padding: 8px 14px;
+  border-radius: 6px;
+  border: none;
+  background-color: #1B2668;
+  color: white;
+  cursor: pointer;
+  font-size: 0.9rem;
+}
+
+.training-button:hover {
+  background-color: #2563eb;
+}
+
+.modal-error-message {
+  background-color: rgba(220, 38, 38, 0.1);
+  color: #dc2626;
+  padding: 10px;
+  border-radius: 6px;
+  margin-bottom: 15px;
+  font-size: 0.9rem;
+  border: 1px solid rgba(220, 38, 38, 0.2);
+  display: flex;
+  align-items: center;
+}
+
+.modal-error-message::before {
+  content: "\f071";
+  font-family: "Font Awesome 5 Free";
+  font-weight: 900;
+  margin-right: 8px;
+}
+
+.back-button {
+  background-color: #1B2668;
+  color: white;
+  border: none;
+  padding: 10px 20px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 1rem;
+  transition: background-color 0.3s ease;
+}
+
+.back-button:hover {
+  background-color: #2a3a8f;
+}
+
+.dm-loading {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 200px;
+  color: #ffffff;
+}
+
+.dm-loading-spinner {
+  width: 40px;
+  height: 40px;
+  border: 3px solid rgba(255, 255, 255, 0.1);
+  border-radius: 50%;
+  border-top-color: #E77B00;
+  animation: spin 1s ease-in-out infinite;
+  margin-bottom: 1rem;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.dm-error {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 200px;
+  color: #ff4d4d;
+  text-align: center;
+  padding: 2rem;
+}
+
+.dm-retry-button {
+  margin-top: 1rem;
+  padding: 0.5rem 2rem;
+  background-color: #E77B00;
+  border: none;
+  border-radius: 4px;
+  color: white;
+  cursor: pointer;
+  font-size: 1rem;
+  transition: background-color 0.2s;
+}
+
+.dm-retry-button:hover {
+  background-color: #ff8c00;
+}
+
+.device-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.training-button {
+  padding: 8px 14px;
+  border-radius: 6px;
+  border: none;
+  background-color: #1B2668;
+  color: white;
+  cursor: pointer;
+  font-size: 0.9rem;
+}
+
+.training-button:hover {
+  background-color: #2563eb;
+}
+
+/* Modal buttons: Cancel (secondary) and Add (primary) */
+.modal-buttons .cancel-button {
+  background-color: #2a3a8f;
+  color: white;
+  border: none;
+  padding: 8px 16px;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.modal-buttons .cancel-button:hover {
+  background-color: #3b4fae;
+}
+
+.modal-buttons .add-button {
+  background-color: #1B2668;
+  color: white;
+  border: none;
+  padding: 8px 16px;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.modal-buttons .add-button:hover {
+  background-color: #32408a;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .device-cards-container {
+    grid-template-columns: 1fr;
+  }
+
+  .modal {
+    width: 95%;
+    padding: 16px;
+  }
+
+  .device-management-header {
+    flex-direction: column;
+    gap: 12px;
+    padding: 12px;
+    margin-bottom: 20px;
+    border-radius: 8px;
+  }
+
+  .devices-heading {
+    font-size: 1.2rem;
+    width: 100%;
+  }
+
+  .device-management-buttons {
+    flex-direction: column;
+    width: 100%;
+    gap: 8px;
+  }
+
+  .back-button,
+  .add-device-button {
+    width: 100%;
+    justify-content: center;
+    padding: 12px;
+    font-size: 0.9rem;
+    font-weight: 600;
+  }
+}
+
+/* Additional styles for very small screens */
+@media (max-width: 480px) {
+  .device-management-header {
+    padding: 10px;
+    gap: 10px;
+  }
+
+  .devices-heading {
+    font-size: 1.1rem;
+  }
+
+  .back-button,
+  .add-device-button {
+    padding: 10px;
+    font-size: 0.85rem;
+  }
+}
+
+.modal-subtitle {
+  color: rgba(255, 255, 255, 0.7);
+  margin: 5px 0 10px 0;
+  font-size: 0.95rem;
+}
+
+.highlight {
+  color: #ffffff;
+  font-weight: 60;
+}
+
+.no-players-message {
+  padding: 20px;
+  text-align: center;
+  color: rgba(255, 255, 255, 0.5);
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 8px;
+  font-style: italic;
+}
+
+.modal::-webkit-scrollbar {
+  width: 6px;
+}
+
+.modal::-webkit-scrollbar-track {
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 10px;
+}
+
+.modal::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.2);
+  border-radius: 10px;
+}
+
+.modal::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.3);
+}
+
+.delete-confirm-modal {
+  background: rgba(17, 17, 17, 0.95);
+  border-radius: 16px;
+  padding: 28px;
+  width: 90%;
+  max-width: 450px;
+  color: white;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  animation: modalFadeIn 0.3s ease-out;
+}
+
+.delete-confirm-content {
+  text-align: center;
+  margin: 20px 0;
+}
+
+.delete-warning-icon {
+  font-size: 3rem;
+  color: #FFC000;
+  margin-bottom: 20px;
+}
+
+.delete-warning {
+  color: #dc2626;
+  font-style: italic;
+  font-size: 0.9rem;
+  margin-top: 15px;
+}
+
+.delete-confirm-buttons {
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+  margin-top: 30px;
+}
+
+.delete-confirm-button {
+  background-color: #dc2626;
+  color: white;
+  border: none;
+  padding: 10px 20px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: 500;
+  transition: background-color 0.3s ease;
+}
+
+.delete-confirm-button:hover {
+  background-color: #ef4444;
+}
+
+.delete-cancel-button {
+  background-color: #1B2668;
+  color: white;
+  border: none;
+  padding: 10px 20px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: 500;
+  transition: background-color 0.3s ease;
+}
+
+.delete-cancel-button:hover {
+  background-color: #32408a;
+}
+
+.unassign-confirm-modal {
+  background: rgba(17, 17, 17, 0.95);
+  border-radius: 16px;
+  padding: 28px;
+  width: 90%;
+  max-width: 450px;
+  color: white;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  animation: modalFadeIn 0.3s ease-out;
+}
+
+.unassign-confirm-content {
+  text-align: center;
+  margin: 20px 0;
+}
+
+.unassign-warning-icon {
+  font-size: 3rem;
+  color: #FFC000;
+  margin-bottom: 20px;
+}
+
+.unassign-confirm-buttons {
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+  margin-top: 30px;
+}
+
+.unassign-confirm-button {
+  background-color: #dc3545;
+  color: white;
+  border: none;
+  padding: 10px 20px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: 500;
+  transition: background-color 0.3s ease;
+}
+
+.unassign-confirm-button:hover {
+  background-color: #ff4d4d;
+}
+
+.unassign-cancel-button {
+  background-color: #1B2668;
+  color: white;
+  border: none;
+  padding: 10px 20px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: 500;
+  transition: background-color 0.3s ease;
+}
+
+.unassign-cancel-button:hover {
+  background-color: #32408a;
+}
+
+.success-message {
+  background-color: rgba(22, 163, 74, 0.1);
+  color: #16a34a;
+  padding: 12px 15px;
+  border-radius: 6px;
+  margin-bottom: 20px;
+  border: 1px solid rgba(22, 163, 74, 0.2);
+  display: flex;
+  align-items: center;
+  animation: fadeInSlide 0.3s ease-out;
+}
+
+.success-message::before {
+  content: "\f058";
+  font-family: "Font Awesome 5 Free";
+  font-weight: 900;
+  margin-right: 10px;
+  font-size: 1.2rem;
+}
+
+@keyframes fadeInSlide {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Add New Device input group (PM / TM prefix + numeric input) */
+.add-device-input-group {
+  display: flex;
+  align-items: center;
+  gap: 0;
+  margin-top: 8px;
+}
+
+/* prefix box (clickable) */
+.add-device-input-group .input-prefix {
+  background: #e8eefc;        /* light block as in screenshot */
+  color: #1B2668;
+  font-weight: 800;
+  padding: 10px 14px;
+  border-top-left-radius: 8px;
+  border-bottom-left-radius: 8px;
+  border: 1px solid rgba(255,255,255,0.06);
+  border-right: none;
+  min-width: 54px;
+  text-align: center;
+  cursor: pointer;
+  user-select: none;
+}
+
+/* input next to prefix */
+.add-device-input-group input {
+  flex: 1;
+  padding: 10px 14px;
+  border-radius: 0 8px 8px 0;
+  border: 1px solid rgba(255,255,255,0.06);
+  background-color: rgba(255,255,255,0.03);
+  color: white;
+  font-size: 1rem;
+  outline: none;
+}
+
+/* ensure placeholder is visible on dark modal */
+.add-device-input-group input::placeholder {
+  color: rgba(255,255,255,0.45);
+}
+
+/* small hover/focus affordances */
+.add-device-input-group .input-prefix:hover,
+.add-device-input-group input:focus {
+  box-shadow: 0 0 0 2px rgba(27,38,104,0.12);
+  border-color: rgba(27,38,104,0.15);
+}

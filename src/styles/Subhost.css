@@ -1,0 +1,242 @@
+/* Add to your CSS file */
+.add-device-button {
+    background-color: #007bff;
+    color: white;
+    border: none;
+    padding: 8px 16px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: 500;
+
+    /* Prevent text wrapping and keep button aligned */
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    white-space: nowrap;
+    min-width: 110px;
+    line-height: 1;
+    box-sizing: border-box;
+}
+
+.add-device-button:hover {
+    background-color: #0056b3;
+}
+
+.add-device-button:disabled {
+    background-color: #cccccc;
+    cursor: not-allowed;
+}
+
+.assign-button {
+    background-color: #28a745;
+    color: white;
+    border: none;
+    padding: 8px 16px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: 500;
+}
+
+.assign-button:hover {
+    background-color: #1e7e34;
+}
+
+.dm-error {
+    color: #dc3545;
+    border-radius: 4px;
+    padding: 8px 12px;
+}
+
+.device-card {
+    background-color: white;
+    border-radius: 8px;
+    padding: 16px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.device-card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 12px;
+}
+
+.delete-button {
+    background: none;
+    border: none;
+    color: #dc3545;
+    cursor: pointer;
+    font-size: 16px;
+}
+
+.delete-button:hover {
+    color: #bd2130;
+}
+
+/* Modal Styles */
+.modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: rgba(0, 0, 0, 0.5);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 1000;
+}
+
+.modal-content {
+    background-color: white;
+    border-radius: 8px;
+    padding: 24px;
+    min-width: 350px;
+    max-width: 400px;
+    width: 90%;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+    animation: modalFadeIn 0.3s ease-out;
+}
+
+@keyframes modalFadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(-20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.modal-title {
+    margin-top: 0;
+    margin-bottom: 24px;
+    font-size: 20px;
+    font-weight: 600;
+    text-align: center;
+    color: #333;
+}
+
+
+.modal-label {
+    font-size: 14px;
+    font-weight: 500;
+    margin-bottom: 8px;
+    color: #333;
+    display: block;
+}
+
+.device-display {
+    font-size: 24px;
+    font-weight: bold;
+    text-align: center;
+    padding: 16px;
+    background-color: #f8f9fa;
+    border-radius: 6px;
+    border: 1px solid #dee2e6;
+    letter-spacing: 2px;
+    color: #495057;
+}
+
+.modal-input {
+    width: 100%;
+    padding: 12px 16px;
+    border-radius: 6px;
+    border: 1px solid #ced4da;
+    font-size: 16px;
+    box-sizing: border-box;
+    transition: border-color 0.15s ease-in-out, box-shadow 0.15s ease-in-out;
+}
+
+.modal-input:focus {
+    outline: none;
+    border-color: #007bff;
+    box-shadow: 0 0 0 0.2rem rgba(0, 123, 255, 0.25);
+}
+
+.modal-input::placeholder {
+    color: #6c757d;
+    opacity: 0.7;
+}
+
+.modal-actions {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    margin-top: 8px;
+}
+
+.modal-button-primary {
+    background-color: #007bff;
+    color: white;
+    border: none;
+    padding: 12px 32px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: 500;
+    font-size: 16px;
+    width: 100%;
+    transition: background-color 0.15s ease-in-out;
+}
+
+.modal-button-primary:hover:not(:disabled) {
+    background-color: #0056b3;
+}
+
+.modal-button-primary:disabled {
+    background-color: #cccccc;
+    cursor: not-allowed;
+    opacity: 0.7;
+}
+
+/* Top input (number) - dark themed to blend with page background */
+.subhost-input {
+    background-color: rgba(255,255,255,0.03);
+    border: 1px solid rgba(255,255,255,0.06);
+    color: #fff;
+    padding: 10px 12px;
+    border-radius: 8px;
+    min-width: 140px;
+    outline: none;
+}
+
+.subhost-input::placeholder { color: rgba(255,255,255,0.5); }
+
+/* Smaller back button variant */
+.back-button {
+    padding: 8px 12px;
+    font-size: 13px;
+    min-width: 110px;
+}
+/* Add this to your existing CSS file */
+.subhost-controls {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 12px;
+}
+
+.button-group-left {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+}
+
+/* Make cards clickable only on Subhosts page (doesn't affect PM/TM pages) */
+.subhost-page .device-card {
+  cursor: pointer;
+}
+
+/* Ensure inner interactive controls keep pointer and don't trigger card click */
+.subhost-page .device-card .delete-button,
+.subhost-page .device-card .toggle-switch,
+.subhost-page .device-card button {
+  cursor: pointer;
+}
+
+/* Prevent accidental tap highlight on mobile */
+.subhost-page .device-card, .subhost-page .device-card * {
+  -webkit-tap-highlight-color: transparent;
+}

@@ -1,0 +1,2811 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@700&display=swap');
+
+.dashboard-container {
+  height: 100vh;
+  width: 100%;
+  background-image: url('../images/football-player.png');
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  position: relative;
+  overflow: hidden; /* Prevent animation elements from overflowing */
+}
+
+/* Logout Animation Styles */
+.dashboard-container.logging-out {
+  transition: filter 1.5s ease;
+  filter: saturate(0.8) brightness(0.8);
+}
+
+.logout-animation {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+  perspective: 1000px;
+  overflow: hidden;
+}
+
+.logout-circle {
+  position: absolute;
+  border-radius: 50%;
+  background-color: rgba(47, 53, 118, 0.9);
+  width: 0;
+  height: 0;
+  animation: circle-expand 1.5s cubic-bezier(0.68, -0.55, 0.27, 1.55) forwards;
+  box-shadow: 0 0 100px rgba(255, 192, 0, 0.5);
+}
+
+.logout-message {
+  position: absolute;
+  font-family: 'Poppins', sans-serif;
+  font-weight: 700;
+  font-size: 28px;
+  color: #FFC000;
+  opacity: 0;
+  transform: translateY(20px);
+  animation: fade-in 0.6s ease 0.4s forwards, float 3s ease infinite;
+}
+
+@keyframes circle-expand {
+  0% {
+    width: 0;
+    height: 0;
+    opacity: 0;
+  }
+  50% {
+    opacity: 1;
+  }
+  100% {
+    width: 200vw;
+    height: 200vw;
+    opacity: 1;
+  }
+}
+
+@keyframes fade-in {
+  0% {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+/* Element fade-out animations for logout */
+.fade-out {
+  animation: fade-out 0.8s ease forwards;
+}
+
+@keyframes fade-out {
+  0% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+}
+
+/* Add staggered animations for UI elements when logging out */
+.side-navbar.fade-out {
+  animation-delay: 0.1s;
+}
+
+.collapsed-sidebar.fade-out {
+  animation-delay: 0.1s;
+}
+
+.football-main-content.fade-out {
+  animation-delay: 0.2s;
+}
+
+.player-sidebar.fade-out {
+  animation-delay: 0.3s;
+}
+
+.search-container.fade-out {
+  animation-delay: 0.15s;
+}
+
+.live-insights-container.fade-out {
+  animation-delay: 0.25s;
+}
+
+.top-right-container.fade-out {
+  animation-delay: 0.35s;
+}
+
+/* Add your original CSS below this line */
+/* Football main content area */
+.football-main-content {
+  position: absolute;
+  top: 90px;
+  left: 144px; /* Position it right after the sidebar */
+  right: 144px; /* Position it before the player sidebar */
+  height: calc(100vh - 120px);
+  background-color: rgba(47, 53, 118, 0.7); /* Semi-transparent blue */
+  backdrop-filter: blur(10px);
+  border-radius: 15px;
+  z-index: 50; /* Lower than sidebars to ensure they appear on top */
+}
+
+.logo-texts {
+  position: absolute;
+  top: 30px;
+  left: 40px;
+  font-family: 'Poppins', sans-serif;
+  font-weight: 700;
+  font-size: 28px;
+  z-index: 110; /* Ensure logo text is above the navbar */
+}
+
+.player-text {
+  color: #FFC000; /* Yellow/gold color for "PLAYER" */
+}
+
+.stat-text {
+  color: white; /* White color for "STAT - AI" */
+}
+
+/* Side Navbar Styles - Now correctly positioned */
+.side-navbar {
+  position: absolute;
+  left: 40px; /* Aligns with the start of the PLAYERSTAT-AI text */
+  top: 90px; /* Positioned just below the PLAYERSTAT-AI text */
+  width: 84px;
+  height: calc(100vh - 120px); /* Adjusted height to fit screen properly */
+  background-color: rgba(47, 53, 118, 0.8);
+  backdrop-filter: blur(10px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding-top: 20px;
+  border-radius: 15px;
+  z-index: 100;
+  transition: all 0.3s ease;
+}
+
+/* Collapsed sidebar styles */
+.collapsed-sidebar {
+  position: absolute;
+  left: 40px;
+  top: 90px;
+  width: 280px;
+  height: calc(100vh - 120px);
+  background-color: rgba(47, 53, 118, 0.8);
+  backdrop-filter: blur(10px);
+  border-radius: 15px;
+  z-index: 100;
+  transition: all 0.3s ease;
+}
+
+.collapsed-item-container {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  width: 100%;
+  padding: 28px 24px;  /* Increased top/bottom padding from 24px to 28px */
+  box-sizing: border-box;
+}
+
+.greeting-section {
+  position: relative;
+  margin-bottom: 32px;  /* Increased from 24px to 32px */
+}
+
+.greeting-text {
+  font-family: 'Poppins', sans-serif;
+  font-weight: 700;
+  font-size: 16px;
+  color: #FFC000;
+}
+
+.user-name {
+  font-family: 'Poppins', sans-serif;
+  font-weight: 700;
+  font-size: 16px;
+  color: white;
+  margin-top: 4px;
+}
+
+.close-icon {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background-color: rgba(255, 255, 255, 0.2);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  font-size: 14px;
+  color: white;
+}
+
+.menu-divider {
+  width: 100%;
+  height: 1px;
+  background-color: rgba(255, 255, 255, 0.2);
+  margin: 12px 0 28px;  /* Increased bottom margin from 20px to 28px */
+}
+
+.menu-item {
+  display: flex;
+  align-items: center;
+  padding: 16px 0;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  margin-bottom: 8px;
+  border-radius: 8px; /* Add border-radius by default */
+}
+
+.menu-item:hover {
+  background-color: rgba(255, 255, 255, 0.15); /* Slightly more transparent */
+  backdrop-filter: blur(10px); /* Add blur effect on hover */
+  -webkit-backdrop-filter: blur(10px); /* For Safari support */
+  padding-left: 12px;
+}
+
+.menu-item.active {
+  background-color: rgba(255, 255, 255, 0.15);
+  backdrop-filter: blur(5px); /* Slightly less blur for active items */
+  -webkit-backdrop-filter: blur(5px);
+  border-radius: 8px;
+  padding-left: 12px;
+}
+
+.menu-icon {
+  width: 24px;
+  height: 24px;
+  margin-right: 20px;  /* Increased from 16px to 20px */
+  background-size: contain;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+
+.dashboard-icon {
+  background-image: url('../images/grid-icon.png');
+}
+
+.tracking-icon {
+  background-image: url('../images/plus-live-icon.png');
+}
+
+.insights-icon {
+  background-image: url('../images/water-bottle-icon.png');
+}
+
+.directory-icon {
+  background-image: url('../images/runner-icon.png');
+}
+
+.analysis-icon {
+  background-image: url('../images/team-icon.png');
+}
+
+.logout-icon {
+  background-image: url('../images/logout-icon.png');
+}
+
+.menu-text {
+  font-family: 'Poppins', sans-serif;
+  font-weight: 600;
+  font-size: 14px;
+  color: white;
+}
+
+.logout-item {
+  margin-top: auto;
+  margin-bottom: 24px;
+  padding-top: 24px;  /* Added padding-top for more separation */
+}
+
+.nav-item {
+  width: 100%;
+  height: 60px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-bottom: 10px;
+  cursor: pointer;
+  border-radius: 8px; /* Add border-radius by default */
+  transition: all 0.2s ease; /* Add transition for smooth effect */
+}
+
+.nav-item:hover {
+  background-color: rgba(255, 255, 255, 0.15);
+  backdrop-filter: blur(10px); /* Add blur effect on hover */
+  -webkit-backdrop-filter: blur(10px); /* For Safari support */
+}
+
+.nav-icon-wrapper {
+  width: 48px;
+  height: 48px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  cursor: pointer;
+  position: relative;
+  transition: transform 0.2s ease; /* Add subtle animation */
+}
+
+.nav-item:hover .nav-icon-wrapper {
+  transform: scale(1.05); /* Slightly enlarge the icon on hover */
+}
+
+.nav-icon {
+  width: 24px;
+  height: 24px;
+  object-fit: contain;
+}
+
+.live-nav-icon {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.live-tag {
+  font-family: 'Poppins', sans-serif;
+  font-size: 10px;
+  color: white;
+  margin-top: 2px;
+}
+
+.bottom-nav-item {
+  margin-top: auto;
+  margin-bottom: 40px;
+}
+
+.search-container {
+  position: absolute;
+  top: 30px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 380px;
+  height: 46px;
+  display: flex;
+  align-items: center;
+  background-color: rgba(255, 255, 255, 0.15);
+  border-radius: 15px;
+  padding: 0 16px;
+  backdrop-filter: blur(5px);
+}
+
+.search-icon {
+  height: 20px;
+  width: 20px;
+  margin-right: 10px;
+}
+
+.search-input {
+  flex: 1;
+  height: 100%;
+  background: transparent;
+  border: none;
+  outline: none;
+  color: white;
+  font-family: 'Poppins', sans-serif;
+  font-size: 16px;
+}
+
+.search-input::placeholder {
+  color: rgba(255, 255, 255, 0.6);
+  font-family: 'Ebrima', sans-serif;
+  font-weight: 600;
+}
+
+/* Make search input styles more specific */
+.search-container .search-input {
+  background: transparent;
+}
+
+.search-container .search-input:focus {
+  background: transparent;
+  outline: none;
+  box-shadow: none;
+}
+
+/* Live Player Insights styles */
+.live-insights-container {
+  position: absolute;
+  top: 30px; /* Same top position as search bar */
+  left: calc(50% + 220px); /* Positioned after search bar with some space */
+  height: 46px;
+  display: flex;
+  align-items: center;
+  background-color: rgba(255, 255, 255, 0.15);
+  border-radius: 15px;
+  padding: 0 20px;
+  backdrop-filter: blur(5px);
+  z-index: 10;
+}
+
+.live-insights-container:hover {
+  background-color: rgba(255, 255, 255, 0.25);
+  cursor: pointer;
+}
+
+.live-icon-wrapper {
+  position: relative;
+  width: 32px;
+  height: 32px;
+  margin-right: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.red-circle {
+  position: absolute;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background-color: #AC0202; /* Red color for the circle */
+  z-index: 1;
+}
+
+.live-icon {
+  position: relative;
+  height: 20px;
+  width: 20px;
+  z-index: 2; /* Position above the red circle */
+}
+
+.live-text {
+  color: white;
+  font-family: 'Poppins', sans-serif;
+  font-weight: 500;
+  font-size: 14px;
+  letter-spacing: 0.5px;
+}
+
+/* Top right container that holds profile and action icons */
+.top-right-container {
+  position: absolute;
+  top: 30px;
+  right: 40px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+/* Action Icons (Message and Notification) styles */
+.action-icons-container {
+  display: flex;
+  gap: 16px;
+}
+
+.icon-circle {
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  background-color: rgba(255, 255, 255, 0.15);
+  backdrop-filter: blur(5px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.icon-circle:hover {
+  background-color: rgba(255, 255, 255, 0.25);
+}
+
+.action-icon {
+  width: 20px;
+  height: 20px;
+  object-fit: contain;
+  display: block;
+}
+
+/* John Mathew Profile Container styles */
+.profile-container {
+  display: flex;
+  align-items: center;
+  background-color: rgba(255, 255, 255, 0.15);
+  backdrop-filter: blur(8px);
+  border-radius: 20px;
+  padding: 12px;
+  height: 46px;
+  box-sizing: border-box;
+}
+
+.profile-container:hover {
+  background-color: rgba(255, 255, 255, 0.25);
+}
+
+.profile-image-wrapper {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  overflow: hidden;
+  background-color: #FFC000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-right: 12px;
+  border: 2px solid rgba(255, 255, 255, 0.8);
+}
+
+.profile-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.profile-info {
+  flex: 1;
+}
+
+.profile-name {
+  color: white;
+  font-family: 'Poppins', sans-serif;
+  font-weight: 600;
+  font-size: 14px;
+  margin: 0;
+  line-height: 1.2;
+}
+
+.profile-title {
+  color: rgba(255, 255, 255, 0.8);
+  font-family: 'Poppins', sans-serif;
+  font-weight: 500;
+  font-size: 12px;
+  margin: 0;
+  line-height: 1.2;
+}
+
+.dropdown-icon-circle {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background-color: rgba(255, 255, 255, 0.25);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  margin-left: 10px;
+}
+
+.dropdown-icon {
+  width: 14px;
+  height: 14px;
+  object-fit: contain;
+  display: block;
+}
+
+/* Player sidebar styles - positioned on the right side */
+.player-sidebar {
+  position: absolute;
+  right: 40px;
+  top: 90px;
+  width: 84px;
+  height: calc(100vh - 120px);
+  background-color: rgba(47, 53, 118, 0.8);
+  backdrop-filter: blur(10px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding-top: 15px;
+  border-radius: 15px;
+  z-index: 90;
+}
+
+.player-sidebar-header {
+  width: 100%;
+  text-align: center;
+  margin-bottom: 10px;
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.player-roster-text {
+  font-family: 'Poppins', sans-serif;
+  font-size: 10px;
+  font-weight: 600;
+  color: white;
+  display: flex;
+  align-items: center;
+  gap: 2x; /* Space between text and indicator */
+}
+
+.online-indicator {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background-color: #4CAF50; /* Green color for online status */
+  display: inline-block;
+  margin-left: 4px;
+  animation: blink 1.5s infinite alternate; /* Blinking animation */
+}
+
+/* Blinking animation */
+@keyframes blink {
+  0% { opacity: 0.4; }
+  100% { opacity: 1; }
+}
+
+.player-list {
+  width: 100%;
+  height: calc(100% - 40px); /* Adjusted to be taller */
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 15px 0 30px; /* Increased padding */
+  overflow-y: auto;
+  scrollbar-width: none;
+  box-sizing: border-box;
+}
+
+.player-list::-webkit-scrollbar {
+  display: none; /* Hide scrollbar for Chrome/Safari/Edge */
+}
+
+.player-item {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-bottom: 20px;
+  cursor: pointer;
+  width: 100%;
+}
+
+.player-avatar-wrapper {
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  background-color: rgba(255, 255, 255, 0.2);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  position: relative;
+  overflow: visible;
+}
+
+.player-avatar {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Add styles for device ID */
+.device-id {
+  position: absolute;
+  bottom: -12px;
+  left: 50%;
+  transform: translateX(-50%);
+  background-color: rgba(255, 192, 0, 0.9);
+  color: #2F3576;
+  font-size: 11px;
+  font-weight: bold;
+  padding: 3px 8px;
+  border-radius: 10px;
+  white-space: nowrap;
+  z-index: 2;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+}
+
+.assigned-indicator {
+  position: absolute;
+  top: -3px;
+  right: -3px;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background-color: #4CAF50;
+  border: 2px solid rgba(47, 53, 118, 0.8);
+  z-index: 3;
+  box-shadow: 0 0 5px rgba(0, 0, 0, 0.3);
+}
+
+.no-devices-message {
+  color: white;
+  text-align: center;
+  padding: 20px;
+  font-family: 'Poppins', sans-serif;
+  font-size: 14px;
+  opacity: 0.7;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: calc(100% - 80px); /* Adjust for sidebar header */
+  width: 100%;
+}
+
+/* Tooltip styles to make sure they display properly */
+.player-item[title] {
+  position: relative;
+}
+
+/* Dashboard Heading Styles */
+.dashboard-heading-container {
+  padding: 20px 40px 0px 40px;
+  color: white;
+}
+
+.dashboard-heading {
+  font-family: 'Poppins', sans-serif;
+  font-weight: 700;
+  font-size: 32px;
+  color: #FFC000; /* Yellow/gold color matching the "PLAYER" text */
+  letter-spacing: 1px;
+}
+
+.dashboard-subheading {
+  font-family: 'Poppins', sans-serif;
+  font-weight: 500;
+  font-size: 16px;
+  color: white;
+  margin: 0;
+  letter-spacing: 0.5px;
+  opacity: 0.9;
+}
+
+
+/* Media queries to maintain exact layout from 1800px down to 768px */
+
+/* Base layout is designed for 1800px */
+
+/* 1600px breakpoint */
+@media screen and (max-width: 1600px) {
+  /* Main containers */
+  .dashboard-container {
+    height: 100vh;
+  }
+  
+  .football-main-content {
+    left: 134px;
+    right: 134px;
+    top: 90px;
+    height: calc(100vh - 120px);
+  }
+  
+  /* Logo and text */
+  .logo-texts {
+    top: 30px;
+    left: 40px;
+    font-size: 26px;
+  }
+  
+  /* Sidebars */
+  .side-navbar {
+    left: 40px;
+    top: 90px; 
+    width: 74px;
+    height: calc(100vh - 120px);
+  }
+  
+  .collapsed-sidebar {
+    left: 40px;
+    top: 90px;
+    width: 270px;
+    height: calc(100vh - 120px);
+  }
+  
+  .player-sidebar {
+    right: 40px;
+    top: 90px;
+    width: 74px;
+    height: calc(100vh - 120px);
+  }
+  
+  /* Nav items */
+  .nav-item {
+    height: 58px;
+  }
+  
+  .nav-icon-wrapper {
+    width: 46px;
+    height: 46px;
+  }
+  
+  .nav-icon {
+    width: 22px;
+    height: 22px;
+  }
+  
+  /* Search and top containers */
+  .search-container {
+    top: 30px;
+    width: 360px;
+    height: 46px;
+  }
+  
+  .live-insights-container {
+    top: 30px;
+    left: calc(50% + 210px);
+    height: 46px;
+    padding: 0 20px;
+  }
+  
+  .top-right-container {
+    top: 30px;
+    right: 40px;
+    gap: 16px;
+  }
+  
+  /* Icons and circles */
+  .icon-circle {
+    width: 46px;
+    height: 46px;
+  }
+  
+  .action-icon {
+    width: 20px;
+    height: 20px;
+  }
+  
+  /* Profile components */
+  .profile-container {
+    height: 46px;
+    padding: 12px;
+  }
+  
+  .profile-image-wrapper {
+    width: 32px;
+    height: 32px;
+    margin-right: 12px;
+  }
+  
+  .profile-name {
+    font-size: 14px;
+  }
+  
+  .profile-title {
+    font-size: 12px;
+  }
+  
+  .dropdown-icon-circle {
+    width: 24px;
+    height: 24px;
+  }
+  
+  /* Player avatars */
+  .player-avatar-wrapper {
+    width: 46px;
+    height: 46px;
+  }
+  
+  /* Dashboard content */
+  .dashboard-heading-container {
+    padding: 20px;
+  }
+  
+  .dashboard-heading {
+    font-size: 30px;
+  }
+  
+  .dashboard-subheading {
+    font-size: 16px;
+  }
+  
+  /* Collapsed sidebar menu */
+  .collapsed-item-container {
+    padding: 28px 24px;
+  }
+  
+  .greeting-section {
+    margin-bottom: 32px;
+  }
+  
+  .greeting-text, .user-name {
+    font-size: 16px;
+  }
+  
+  .close-icon {
+    width: 24px;
+    height: 24px;
+  }
+  
+  .menu-divider {
+    margin: 12px 0 28px;
+  }
+  
+  .menu-item {
+    padding: 16px 0;
+    margin-bottom: 8px;
+  }
+  
+  .menu-icon {
+    width: 24px;
+    height: 24px;
+    margin-right: 20px;
+  }
+  
+  .menu-text {
+    font-size: 14px;
+  }
+  
+  /* Live elements */
+  .live-icon-wrapper {
+    width: 32px;
+    height: 32px;
+    margin-right: 12px;
+  }
+  
+  .red-circle {
+    width: 28px;
+    height: 28px;
+  }
+  
+  .live-icon {
+    height: 20px;
+    width: 20px;
+  }
+  
+  .live-text {
+    font-size: 14px;
+  }
+}
+
+/* 1400px breakpoint */
+@media screen and (max-width: 1400px) {
+  /* Main containers */
+  .football-main-content {
+    left: 124px;
+    right: 124px;
+  }
+
+  .search-container {
+    left: 40%;
+  }
+  
+  /* Logo and text */
+  .logo-texts {
+    font-size: 24px;
+  }
+  
+  /* Sidebars */
+  .side-navbar {
+    width: 70px;
+  }
+  
+  .collapsed-sidebar {
+    width: 260px;
+  }
+  
+  .player-sidebar {
+    width: 70px;
+  }
+  
+  /* Nav items */
+  .nav-item {
+    height: 56px;
+  }
+  
+  .nav-icon-wrapper {
+    width: 44px;
+    height: 44px;
+  }
+  
+  .nav-icon {
+    width: 22px;
+    height: 22px;
+  }
+  
+  /* Search and top containers */
+  .search-container {
+    width: 320px;
+    height: 44px;
+  }
+  
+  .search-icon {
+    height: 18px;
+    width: 18px;
+  }
+  
+  .search-input {
+    font-size: 15px;
+  }
+  
+  .live-insights-container {
+    left: calc(40% + 180px);
+    height: 44px;
+    padding: 0 18px;
+  }
+  
+  /* Icons and circles */
+  .icon-circle {
+    width: 44px;
+    height: 44px;
+  }
+  
+  .action-icon {
+    width: 19px;
+    height: 19px;
+  }
+  
+  /* Profile components */
+  .profile-container {
+    height: 44px;
+    padding: 10px;
+  }
+  
+  .profile-image-wrapper {
+    width: 30px;
+    height: 30px;
+    margin-right: 10px;
+  }
+  
+  /* Player avatars */
+  .player-avatar-wrapper {
+    width: 44px;
+    height: 44px;
+  }
+  
+  /* Dashboard content */
+  .dashboard-heading-container {
+    padding: 32px 32px 0px 32px;
+  }
+  
+  .dashboard-heading {
+    font-size: 28px;
+  }
+  
+  .dashboard-subheading {
+    font-size: 15px;
+  }
+  
+  /* Collapsed sidebar menu */
+  .collapsed-item-container {
+    padding: 26px 22px;
+  }
+  
+  .greeting-section {
+    margin-bottom: 28px;
+  }
+  
+  .greeting-text, .user-name {
+    font-size: 15px;
+  }
+  
+  .menu-divider {
+    margin: 12px 0 24px;
+  }
+  
+  .menu-icon {
+    margin-right: 18px;
+  }
+  
+  /* Live elements */
+  .live-icon-wrapper {
+    width: 30px;
+    height: 30px;
+    margin-right: 10px;
+  }
+  
+  .red-circle {
+    width: 26px;
+    height: 26px;
+  }
+  
+  .live-icon {
+    height: 18px;
+    width: 18px;
+  }
+}
+
+/* 1200px breakpoint */
+@media screen and (max-width: 1200px) {
+  /* Main containers */
+  .football-main-content {
+    left: 114px;
+    right: 114px;
+    top: 85px;
+    height: calc(100vh - 110px);
+  }
+  
+  /* Logo and text */
+  .logo-texts {
+    top: 35px;
+    left: 35px;
+    font-size: 22px;
+  }
+  
+  /* Sidebars */
+  .side-navbar {
+    left: 35px;
+    top: 85px;
+    width: 65px;
+    height: calc(100vh - 110px);
+  }
+  
+  .collapsed-sidebar {
+    left: 35px;
+    top: 85px;
+    width: 240px;
+    height: calc(100vh - 110px);
+  }
+  
+  .player-sidebar {
+    right: 35px;
+    top: 85px;
+    width: 65px;
+    height: calc(100vh - 110px);
+  }
+  
+  /* Nav items */
+  .nav-item {
+    height: 54px;
+    margin-bottom: 8px;
+  }
+  
+  .nav-icon-wrapper {
+    width: 42px;
+    height: 42px;
+  }
+  
+  .nav-icon {
+    width: 20px;
+    height: 20px;
+  }
+  
+  /* Search and top containers */
+  .search-container {
+    top: 35px;
+    width: 280px;
+    height: 42px;
+  }
+  
+  .search-icon {
+    height: 18px;
+    width: 18px;
+  }
+  
+  .search-input {
+    font-size: 14px;
+  }
+  
+  .live-insights-container {
+    top: 35px;
+    left: calc(35% + 160px);
+    height: 42px;
+    padding: 0 16px;
+  }
+
+  .search-container {
+    left: 35%;
+  }
+  
+  .top-right-container {
+    top: 35px;
+    right: 35px;
+    gap: 14px;
+  }
+  
+  /* Icons and circles */
+  .icon-circle {
+    width: 42px;
+    height: 42px;
+  }
+  
+  .action-icon {
+    width: 18px;
+    height: 18px;
+  }
+  
+  /* Profile components */
+  .profile-container {
+    height: 42px;
+    padding: 9px;
+  }
+  
+  .profile-image-wrapper {
+    width: 28px;
+    height: 28px;
+    margin-right: 9px;
+  }
+  
+  .profile-name {
+    font-size: 13px;
+  }
+  
+  .profile-title {
+    font-size: 11px;
+  }
+  
+  .dropdown-icon-circle {
+    width: 22px;
+    height: 22px;
+  }
+  
+  .dropdown-icon {
+    width: 12px;
+    height: 12px;
+  }
+  
+  /* Player avatars */
+  .player-avatar-wrapper {
+    width: 42px;
+    height: 42px;
+  }
+  
+  /* Dashboard content */
+  /* .dashboard-heading-container {
+    padding: 28px;
+  }
+   */
+  .dashboard-heading {
+    font-size: 26px;
+  }
+  
+  .dashboard-subheading {
+    font-size: 14px;
+  }
+  
+  /* Collapsed sidebar menu */
+  .collapsed-item-container {
+    padding: 24px 20px;
+  }
+  
+  .greeting-section {
+    margin-bottom: 24px;
+  }
+  
+  .greeting-text, .user-name {
+    font-size: 14px;
+  }
+  
+  .close-icon {
+    width: 22px;
+    height: 22px;
+    font-size: 12px;
+  }
+  
+  .menu-divider {
+    margin: 10px 0 22px;
+  }
+  
+  .menu-item {
+    padding: 14px 0;
+    margin-bottom: 7px;
+  }
+  
+  .menu-icon {
+    width: 22px;
+    height: 22px;
+    margin-right: 16px;
+  }
+  
+  .menu-text {
+    font-size: 13px;
+  }
+  
+  /* Live elements */
+  .live-icon-wrapper {
+    width: 28px;
+    height: 28px;
+    margin-right: 9px;
+  }
+  
+  .red-circle {
+    width: 24px;
+    height: 24px;
+  }
+  
+  .live-icon {
+    height: 17px;
+    width: 17px;
+  }
+  
+  .live-text {
+    font-size: 11px;
+  }
+  
+  /* Player sidebar elements */
+  .player-roster-text {
+    font-size: 8px;
+  }
+  
+  .online-indicator {
+    width: 5px;
+    height: 5px;
+  }
+}
+
+/* 1024px breakpoint */
+@media screen and (max-width: 1024px) {
+  /* Main containers */
+  .football-main-content {
+    left: 105px;
+    right: 105px;
+    top: 80px;
+    height: calc(100vh - 105px);
+  }
+  
+  /* Logo and text */
+  .logo-texts {
+    top: 30px;
+    left: 30px;
+    font-size: 20px;
+  }
+  
+  /* Sidebars */
+  .side-navbar {
+    left: 30px;
+    top: 80px;
+    width: 60px;
+    height: calc(100vh - 105px);
+  }
+  
+  .collapsed-sidebar {
+    left: 30px;
+    top: 80px;
+    width: 230px;
+    height: calc(100vh - 105px);
+  }
+  
+  .player-sidebar {
+    right: 30px;
+    top: 80px;
+    width: 60px;
+    height: calc(100vh - 105px);
+  }
+  
+  /* Nav items */
+  .nav-item {
+    height: 50px;
+    margin-bottom: 8px;
+  }
+  
+  .nav-icon-wrapper {
+    width: 40px;
+    height: 40px;
+  }
+  
+  .nav-icon {
+    width: 20px;
+    height: 20px;
+  }
+  
+  /* Search and top containers */
+  .search-container {
+    top: 30px;
+    width: 250px;
+    height: 40px;
+    padding: 0 14px;
+  }
+  
+  .search-icon {
+    height: 16px;
+    width: 16px;
+  }
+  
+  .search-input {
+    font-size: 13px;
+  }
+  
+  .live-insights-container {
+    top: 30px;
+    left: calc(35% + 145px);
+    height: 40px;
+    padding: 0 14px;
+  }
+
+  .search-container {
+    left: 35%;
+  }
+  
+  .top-right-container {
+    top: 30px;
+    right: 30px;
+    gap: 12px;
+  }
+  
+  /* Icons and circles */
+  .icon-circle {
+    width: 40px;
+    height: 40px;
+  }
+  
+  .action-icon {
+    width: 17px;
+    height: 17px;
+  }
+  
+  /* Profile components */
+  .profile-container {
+    height: 40px;
+    padding: 8px;
+  }
+  
+  .profile-image-wrapper {
+    width: 26px;
+    height: 26px;
+    margin-right: 8px;
+  }
+  
+  .profile-name {
+    font-size: 12px;
+  }
+  
+  .profile-title {
+    font-size: 10px;
+  }
+  
+  .dropdown-icon-circle {
+    width: 20px;
+    height: 20px;
+  }
+  
+  .dropdown-icon {
+    width: 11px;
+    height: 11px;
+  }
+  
+  /* Player avatars */
+  .player-avatar-wrapper {
+    width: 38px;
+    height: 38px;
+  }
+  
+  /* Dashboard content */
+  .dashboard-heading-container {
+    padding: 25px;
+  }
+  
+  .dashboard-heading {
+    font-size: 24px;
+  }
+  
+  .dashboard-subheading {
+    font-size: 13px;
+  }
+  
+  /* Live elements */
+  .live-icon-wrapper {
+    width: 26px;
+    height: 26px;
+    margin-right: 8px;
+  }
+  
+  .red-circle {
+    width: 22px;
+    height: 22px;
+  }
+  
+  .live-icon {
+    height: 16px;
+    width: 16px;
+  }
+  
+  .live-text {
+    font-size: 12px;
+  }
+}
+
+/* 900px breakpoint */
+@media screen and (max-width: 900px) {
+  /* Main containers */
+  .football-main-content {
+    left: 95px;
+    right: 95px;
+    top: 75px;
+    height: calc(100vh - 100px);
+  }
+  
+  /* Logo and text */
+  .logo-texts {
+    top: 25px;
+    left: 25px;
+    font-size: 18px;
+  }
+  
+  /* Sidebars */
+  .side-navbar {
+    left: 25px;
+    top: 75px;
+    width: 55px;
+    height: calc(100vh - 100px);
+  }
+  
+  .collapsed-sidebar {
+    left: 25px;
+    top: 75px;
+    width: 220px;
+    height: calc(100vh - 100px);
+  }
+  
+  .player-sidebar {
+    right: 25px;
+    top: 75px;
+    width: 55px;
+    height: calc(100vh - 100px);
+  }
+  
+  /* Nav items */
+  .nav-item {
+    height: 48px;
+    margin-bottom: 7px;
+  }
+  
+  .nav-icon-wrapper {
+    width: 38px;
+    height: 38px;
+  }
+  
+  .nav-icon {
+    width: 18px;
+    height: 18px;
+  }
+  
+  /* Search and top containers */
+  .search-container {
+    top: 25px;
+    width: 230px;
+    height: 38px;
+    padding: 0 12px;
+  }
+  
+  .search-icon {
+    height: 16px;
+    width: 16px;
+  }
+  
+  .search-input {
+    font-size: 12px;
+  }
+  
+  .live-insights-container {
+    top: 25px;
+    left: calc(50% + 135px);
+    height: 38px;
+    padding: 0 12px;
+  }
+  
+  .top-right-container {
+    top: 25px;
+    right: 25px;
+    gap: 10px;
+  }
+  
+  /* Icons and circles */
+  .icon-circle {
+    width: 38px;
+    height: 38px;
+  }
+  
+  .action-icon {
+    width: 16px;
+    height: 16px;
+  }
+  
+  /* Profile components */
+  .profile-container {
+    height: 38px;
+    padding: 7px;
+  }
+  
+  .profile-image-wrapper {
+    width: 24px;
+    height: 24px;
+    margin-right: 7px;
+    border: 1.5px solid rgba(255, 255, 255, 0.8);
+  }
+  
+  .profile-name {
+    font-size: 11px;
+  }
+  
+  .profile-title {
+    font-size: 9px;
+  }
+  
+  .dropdown-icon-circle {
+    width: 18px;
+    height: 18px;
+  }
+  
+  .dropdown-icon {
+    width: 10px;
+    height: 10px;
+  }
+  
+  /* Player avatars */
+  .player-avatar-wrapper {
+    width: 36px;
+    height: 36px;
+    border: 1.5px solid rgba(255, 255, 255, 0.5);
+  }
+  
+  /* Dashboard content */
+  .dashboard-heading-container {
+    padding: 22px;
+  }
+  
+  .dashboard-heading {
+    font-size: 22px;
+  }
+  
+  .dashboard-subheading {
+    font-size: 12px;
+  }
+  
+  /* Collapsed sidebar menu */
+  .collapsed-item-container {
+    padding: 22px 18px;
+  }
+  
+  .greeting-section {
+    margin-bottom: 20px;
+  }
+  
+  .greeting-text, .user-name {
+    font-size: 13px;
+  }
+  
+  .close-icon {
+    width: 20px;
+    height: 20px;
+    font-size: 11px;
+  }
+  
+  .menu-divider {
+    margin: 10px 0 20px;
+  }
+  
+  .menu-item {
+    padding: 12px 0;
+    margin-bottom: 6px;
+  }
+  
+  .menu-icon {
+    width: 20px;
+    height: 20px;
+    margin-right: 14px;
+  }
+  
+  .menu-text {
+    font-size: 12px;
+  }
+  
+  /* Live elements */
+  .live-icon-wrapper {
+    width: 24px;
+    height: 24px;
+    margin-right: 7px;
+  }
+  
+  .red-circle {
+    width: 20px;
+    height: 20px;
+  }
+  
+  .live-icon {
+    height: 14px;
+    width: 14px;
+  }
+  
+  .live-text {
+    font-size: 11px;
+  }
+  
+  /* Player sidebar elements */
+  .player-roster-text {
+    font-size: 8px;
+  }
+  
+  .online-indicator {
+    width: 4px;
+    height: 4px;
+  }
+  
+  /* Logout animation adjustments */
+  .logout-message {
+    font-size: 22px;
+  }
+  
+  /* Bottom spacing */
+  .bottom-nav-item {
+    margin-bottom: 30px;
+  }
+  
+  .logout-item {
+    margin-bottom: 20px;
+    padding-top: 20px;
+  }
+}
+
+/* 800px breakpoint */
+@media screen and (max-width: 800px) {
+  /* Main containers */
+  .football-main-content {
+    left: 90px;
+    right: 90px;
+    top: 70px;
+    height: calc(100vh - 95px);
+  }
+  
+  /* Logo and text */
+  .logo-texts {
+    top: 22px;
+    left: 22px;
+    font-size: 17px;
+  }
+  
+  /* Sidebars */
+  .side-navbar {
+    left: 22px;
+    top: 70px;
+    width: 52px;
+    height: calc(100vh - 95px);
+  }
+  
+  .collapsed-sidebar {
+    left: 22px;
+    top: 70px;
+    width: 210px;
+    height: calc(100vh - 95px);
+  }
+  
+  .player-sidebar {
+    right: 22px;
+    top: 70px;
+    width: 52px;
+    height: calc(100vh - 95px);
+  }
+  
+  /* Search and top containers */
+  .search-container {
+    top: 22px;
+    width: 210px;
+    height: 36px;
+  }
+  
+  .live-insights-container {
+    top: 22px;
+    left: calc(50% + 125px);
+    height: 36px;
+    padding: 0 10px;
+  }
+  
+  .top-right-container {
+    top: 22px;
+    right: 22px;
+    gap: 8px;
+  }
+  
+  /* Icons and circles */
+  .icon-circle {
+    width: 36px;
+    height: 36px;
+  }
+  
+  /* Profile components */
+  .profile-container {
+    height: 36px;
+    padding: 6px;
+  }
+  
+  /* Dashboard content */
+  .dashboard-heading-container {
+    padding: 20px;
+  }
+  
+  .dashboard-heading {
+    font-size: 20px;
+  }
+  
+  .dashboard-subheading {
+    font-size: 11px;
+  }
+}
+
+/* 768px breakpoint - smaller tablet size */
+@media screen and (max-width: 768px) {
+  /* Main containers */
+  .football-main-content {
+    left: 85px;
+    right: 85px;
+    top: 70px;
+    height: calc(100vh - 90px);
+  }
+  
+  /* Logo and text */
+  .logo-texts {
+    top: 20px;
+    left: 20px;
+    font-size: 16px;
+  }
+  
+  /* Sidebars */
+  .side-navbar {
+    left: 20px;
+    top: 70px;
+    width: 50px;
+    height: calc(100vh - 90px);
+  }
+  
+  .collapsed-sidebar {
+    left: 20px;
+    top: 70px;
+    width: 200px;
+    height: calc(100vh - 90px);
+  }
+  
+  .player-sidebar {
+    right: 20px;
+    top: 70px;
+    width: 50px;
+    height: calc(100vh - 90px);
+  }
+  
+  /* Nav items */
+  .nav-item {
+    height: 45px;
+    margin-bottom: 6px;
+  }
+  
+  .nav-icon-wrapper {
+    width: 36px;
+    height: 36px;
+  }
+  
+  .nav-icon {
+    width: 18px;
+    height: 18px;
+  }
+  
+  /* Search and top containers */
+  .search-container {
+    top: 20px;
+    width: 200px;
+    height: 34px;
+    padding: 0 10px;
+  }
+  
+  .search-icon {
+    height: 14px;
+    width: 14px;
+    margin-right: 8px;
+  }
+  
+  .search-input {
+    font-size: 11px;
+  }
+  
+  .live-insights-container {
+    top: 20px;
+    left: calc(50% + 120px);
+    height: 34px;
+    padding: 0 9px;
+  }
+  
+  .top-right-container {
+    top: 20px;
+    right: 20px;
+    gap: 8px;
+  }
+  
+  /* Icons and circles */
+  .icon-circle {
+    width: 34px;
+    height: 34px;
+  }
+  
+  .action-icon {
+    width: 15px;
+    height: 15px;
+  }
+  
+  /* Profile components */
+  .profile-container {
+    height: 34px;
+    padding: 5px;
+  }
+  
+  .profile-image-wrapper {
+    width: 22px;
+    height: 22px;
+    margin-right: 6px;
+    border: 1.5px solid rgba(255, 255, 255, 0.8);
+  }
+  
+  .profile-name {
+    font-size: 10px;
+  }
+  
+  .profile-title {
+    font-size: 8px;
+  }
+  
+  .dropdown-icon-circle {
+    width: 16px;
+    height: 16px;
+  }
+  
+  .dropdown-icon {
+    width: 9px;
+    height: 9px;
+  }
+  
+  /* Player avatars */
+  .player-avatar-wrapper {
+    width: 33px;
+    height: 33px;
+    border: 1.5px solid rgba(255, 255, 255, 0.5);
+    margin-bottom: 12px;
+  }
+  
+  /* Dashboard content */
+  .dashboard-heading-container {
+    padding: 18px;
+  }
+  
+  .dashboard-heading {
+    font-size: 18px;
+  }
+  
+  .dashboard-subheading {
+    font-size: 10px;
+  }
+  
+  /* Collapsed sidebar menu */
+  .collapsed-item-container {
+    padding: 20px 16px;
+  }
+  
+  .greeting-section {
+    margin-bottom: 18px;
+  }
+  
+  .greeting-text, .user-name {
+    font-size: 12px;
+  }
+  
+  .close-icon {
+    width: 18px;
+    height: 18px;
+    font-size: 10px;
+  }
+  
+  .menu-divider {
+    margin: 10px 0 18px;
+  }
+  
+  .menu-item {
+    padding: 10px 0;
+    margin-bottom: 5px;
+  }
+  
+  .menu-icon {
+    width: 18px;
+    height: 18px;
+    margin-right: 12px;
+  }
+  
+  .menu-text {
+    font-size: 11px;
+  }
+  
+  /* Live elements */
+  .live-icon-wrapper {
+    width: 22px;
+    height: 22px;
+    margin-right: 6px;
+  }
+  
+  .red-circle {
+    width: 18px;
+    height: 18px;
+  }
+  
+  .live-icon {
+    height: 13px;
+    width: 13px;
+  }
+  
+  .live-text {
+    font-size: 10px;
+    letter-spacing: 0.3px;
+  }
+  
+  /* Player sidebar elements */
+  .player-sidebar-header {
+    margin-bottom: 12px;
+  }
+  
+  .player-roster-text {
+    font-size: 8px;
+  }
+  
+  .online-indicator {
+    width: 4px;
+    height: 4px;
+    margin-left: 3px;
+  }
+  
+  /* Logout animation adjustments */
+  .logout-message {
+    font-size: 22px;
+  }
+  
+  /* Bottom spacing */
+  .bottom-nav-item {
+    margin-bottom: 30px;
+  }
+  
+  .logout-item {
+    margin-bottom: 20px;
+    padding-top: 20px;
+  }
+}
+
+/* Make main content scrollable */
+.football-main-content {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden; /* Prevent the container itself from scrolling */
+}
+
+.content-container {
+  flex: 1;
+  overflow-y: auto; /* Enable vertical scrolling */
+  overflow-x: hidden; /* Prevent horizontal scrolling */
+  padding: 0 40px 40px; /* Add some padding to prevent content touching edges */
+  scrollbar-width: thin; /* For Firefox */
+  scrollbar-color: rgba(255, 255, 255, 0.3) transparent; /* For Firefox */
+}
+
+/* Custom scrollbar styling for Chrome/Safari/Edge */
+.content-container::-webkit-scrollbar {
+  width: 6px;
+}
+
+.content-container::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.content-container::-webkit-scrollbar-thumb {
+  background-color: rgba(255, 255, 255, 0.3);
+  border-radius: 6px;
+}
+
+.content-container::-webkit-scrollbar-thumb:hover {
+  background-color: rgba(255, 255, 255, 0.5);
+}
+
+/* Adjust content container padding for different screen sizes */
+@media screen and (max-width: 1600px) {
+  .content-container {
+    padding: 0 36px 36px;
+  }
+}
+
+@media screen and (max-width: 1400px) {
+  .content-container {
+    padding: 0 32px 32px;
+  }
+}
+
+@media screen and (max-width: 1200px) {
+  .content-container {
+    padding: 0 28px 28px;
+  }
+}
+
+@media screen and (max-width: 1024px) {
+  .content-container {
+    padding: 0 25px 25px;
+  }
+}
+
+@media screen and (max-width: 900px) {
+  .content-container {
+    padding: 0 22px 22px;
+  }
+}
+
+@media screen and (max-width: 800px) {
+  .content-container {
+    padding: 0 20px 20px;
+  }
+}
+
+@media screen and (max-width: 768px) {
+  .content-container {
+    padding: 0 18px 18px;
+  }
+}
+
+
+/* Dropdown Styles for Profile Menu */
+
+/* Position the dropdown container relatively to allow absolute positioning of the dropdown */
+.profile-container {
+  position: relative;
+  height: 46px;
+  padding: 12px;
+  box-sizing: border-box;
+  z-index: 10000; /* Add a high z-index here too */
+}
+
+/* Style for the dropdown menu that appears when clicking the arrow */
+.profile-dropdown {
+  position: absolute;
+  top: 100%;
+  right: 0;
+  width: 220px;
+  background-color: rgba(18, 23, 46, 0.9); /* Darker background color */
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+  z-index: 10000; /* Increased further */
+  padding: 12px 0;
+  margin-top: 8px;
+  display: none;
+  border: 1px solid #2c2c3a;
+  opacity: 0;
+  transform: translateY(-10px);
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+/* Show dropdown when active */
+.profile-dropdown.active {
+  display: block;
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Style for dropdown items */
+.dropdown-item {
+  padding: 12px 16px;
+  display: flex;
+  align-items: center;
+  color: #fff;
+  font-size: 14px;
+  transition: background-color 0.2s ease;
+  cursor: pointer;
+}
+
+.dropdown-item:hover {
+  background-color: #2c2c3a;
+}
+
+/* Divider between sections */
+.dropdown-divider {
+  height: 1px;
+  background-color: #2c2c3a;
+  margin: 8px 0;
+}
+
+/* Icon in dropdown items */
+.dropdown-icon-small {
+  width: 16px;
+  height: 16px;
+  margin-right: 12px;
+}
+
+/* Toggle switch container */
+.toggle-container {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 16px;
+  color: #fff;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+/* Toggle switch base */
+.toggle-switch {
+  position: relative;
+  display: inline-block;
+  width: 48px;
+  height: 24px;
+}
+
+/* Hide default checkbox */
+.toggle-switch input {
+  opacity: 0;
+  width: 0;
+  height: 0;
+}
+
+/* The toggle slider (the background) */
+.toggle-slider {
+  position: absolute;
+  cursor: pointer;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: #3b3b4f;
+  transition: .4s;
+  border-radius: 24px;
+}
+
+/* The toggle slider knob */
+.toggle-slider:before {
+  position: absolute;
+  content: "";
+  height: 18px;
+  width: 18px;
+  left: 3px;
+  bottom: 3px;
+  background-color: white;
+  transition: .4s;
+  border-radius: 50%;
+}
+
+/* Change background when toggled */
+input:checked + .toggle-slider {
+  background-color: #6366f1;
+}
+
+/* Move knob when toggled */
+input:checked + .toggle-slider:before {
+  transform: translateX(24px);
+}
+
+/* Animation for arrow rotation */
+.dropdown-icon-circle {
+  cursor: pointer;
+  transition: transform 0.3s ease;
+}
+
+.dropdown-icon-circle.active {
+  transform: rotate(180deg);
+}
+
+/* Add a small arrow/triangle pointing up to the dropdown menu */
+.profile-dropdown:before {
+  content: "";
+  position: absolute;
+  top: -8px;
+  right: 24px;
+  width: 0;
+  height: 0;
+  border-left: 8px solid transparent;
+  border-right: 8px solid transparent;
+  border-bottom: 8px solid rgba(18, 23, 46, 0.9); /* Updated to match darker dropdown background */
+  z-index: 10001; /* Ensure the triangle is above everything */
+}
+
+/* Optional: Test mode indicator styles */
+/* .test-mode .dashboard-heading:after {
+  content: " (Test Mode)";
+  font-size: 0.6em;
+  color: #6366f1;
+  margin-left: 10px;
+  vertical-align: middle;
+} */
+
+/* Make sure top-right-container has a higher z-index */
+.top-right-container {
+  position: absolute;
+  top: 30px;
+  right: 40px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  z-index: 10000; /* Add a high z-index to the parent container */
+}
+
+.loading-devices,
+.device-error,
+.no-devices {
+  width: 100%;
+  padding: 20px;
+  text-align: center;
+  color: #666;
+  font-size: 14px;
+}
+
+.loading-devices {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 100px;
+}
+
+.loading-devices::after {
+  content: '';
+  width: 20px;
+  height: 20px;
+  margin-left: 10px;
+  border: 2px solid #ddd;
+  border-top: 2px solid #666;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+}
+
+.device-error {
+  color: #dc3545;
+}
+
+.retry-button {
+  margin-top: 10px;
+  padding: 8px 16px;
+  background-color: #007bff;
+  color: white;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+.retry-button:hover {
+  background-color: #0056b3;
+}
+
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+/* Mobile Menu Styles */
+.hamburger-menu {
+  display: none;
+  flex-direction: column;
+  justify-content: space-between;
+  width: 30px;
+  height: 24px;
+  cursor: pointer;
+  z-index: 10001;
+  position: fixed;
+  top: 20px;
+  right: 20px;
+}
+
+.hamburger-line {
+  width: 100%;
+  height: 3px;
+  background-color: white;
+  border-radius: 3px;
+  transition: all 0.3s ease;
+}
+
+.hamburger-line.open:nth-child(1) {
+  transform: translateY(10px) rotate(45deg);
+}
+
+.hamburger-line.open:nth-child(2) {
+  opacity: 0;
+}
+
+.hamburger-line.open:nth-child(3) {
+  transform: translateY(-10px) rotate(-45deg);
+}
+
+.mobile-menu {
+  display: none;
+  position: fixed;
+  top: 0;
+  right: -100%;
+  width: 100%;
+  height: 100vh;
+  background-color: rgba(18, 23, 46, 0.95);
+  backdrop-filter: blur(10px);
+  z-index: 10000;
+  transition: right 0.3s ease;
+  overflow-y: auto;
+}
+
+.mobile-menu.open {
+  right: 0;
+}
+
+.mobile-menu-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.mobile-greeting {
+  color: white;
+}
+
+.mobile-search {
+  padding: 20px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  position: relative;
+}
+
+.mobile-search .search-input {
+  width: 100%;
+  height: 40px;
+  background-color: rgba(255, 255, 255, 0.1);
+  border: none;
+  border-radius: 20px;
+  padding: 0 15px 0 40px;
+  color: white;
+  font-size: 14px;
+}
+
+.mobile-search .search-icon {
+  position: absolute;
+  left: 35px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 16px;
+  height: 16px;
+  opacity: 0.7; /* Add slight opacity to match the design */
+}
+
+.mobile-menu-items {
+  padding: 20px;
+}
+
+.mobile-menu-item {
+  display: flex;
+  align-items: center;
+  padding: 15px 0;
+  color: white;
+  cursor: pointer;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.mobile-menu-item:last-child {
+  border-bottom: none;
+}
+
+.mobile-menu-item.active {
+  color: #FFC000;
+}
+
+.mobile-menu-divider {
+  height: 1px;
+  background-color: rgba(255, 255, 255, 0.1);
+  margin: 15px 0;
+}
+
+/* Mobile Responsive Styles */
+@media screen and (max-width: 768px) {
+  .hamburger-menu {
+    display: flex;
+  }
+
+  .mobile-menu {
+    display: block;
+  }
+
+  /* Hide desktop elements on mobile */
+  .side-navbar,
+  .collapsed-sidebar,
+  .search-container,
+  .live-insights-container,
+  .top-right-container,
+  .player-sidebar {
+    display: none;
+  }
+
+  /* Hide hamburger menu when mobile menu is open */
+  .mobile-menu.open ~ .hamburger-menu {
+    display: none;
+  }
+
+  /* Adjust main content for mobile */
+  .football-main-content {
+    left: 0 !important;
+    right: 0 !important;
+    top: 70px !important;
+    height: calc(100vh - 70px) !important;
+    padding: 0 20px !important;
+  }
+
+  /* Adjust logo position */
+  .logo-texts {
+    left: 20px !important;
+    top: 20px !important;
+    font-size: 16px !important;
+  }
+
+  /* Mobile menu specific styles */
+  .mobile-menu-item {
+    font-size: 16px;
+  }
+
+  .mobile-menu-item .menu-icon {
+    width: 24px;
+    height: 24px;
+    margin-right: 15px;
+  }
+
+  .mobile-search .search-input {
+    width: 100%;
+    height: 40px;
+    background-color: rgba(255, 255, 255, 0.1);
+    border: none;
+    border-radius: 20px;
+    padding: 0 15px 0 40px;
+    color: white;
+    font-size: 14px;
+  }
+
+  .mobile-search .search-icon {
+    position: absolute;
+    left: 35px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 16px;
+    height: 16px;
+  }
+
+  /* Test mode toggle in mobile menu */
+  .mobile-menu-item .toggle-switch {
+    margin-left: auto;
+  }
+}
+
+/* Additional breakpoint for very small devices */
+@media screen and (max-width: 480px) {
+  .hamburger-menu {
+    width: 24px;
+    height: 20px;
+  }
+
+  .hamburger-line {
+    height: 2px;
+  }
+
+  .mobile-menu-header {
+    padding: 15px;
+  }
+
+  .mobile-greeting .greeting-text,
+  .mobile-greeting .user-name {
+    font-size: 14px;
+  }
+
+  .mobile-close {
+    width: 24px;
+    height: 24px;
+    font-size: 20px;
+  }
+
+  .mobile-search {
+    padding: 15px;
+  }
+
+  .mobile-menu-items {
+    padding: 15px;
+  }
+
+  .mobile-menu-item {
+    padding: 12px 0;
+    font-size: 14px;
+  }
+
+  .mobile-menu-item .menu-icon {
+    width: 20px;
+    height: 20px;
+    margin-right: 12px;
+  }
+
+  .mobile-search .search-input {
+    height: 36px;
+    font-size: 13px;
+    padding: 0 12px 0 36px;
+  }
+
+  .mobile-search .search-icon {
+    left: 30px;
+    width: 14px;
+    height: 14px;
+  }
+}
+/* 1200px breakpoint - FIXED */
+@media screen and (max-width: 1200px) {
+
+  /* Main containers */
+  .football-main-content {
+    left: 114px;
+    right: 114px;
+    top: 85px;
+    height: calc(100vh - 110px);
+  }
+
+  /* Search and top containers - FIXED */
+  .search-container {
+    top: 35px;
+    width: 280px;
+    height: 42px;
+    left: 50%;
+    /* FIXED: Changed from 35% to 50% */
+    transform: translateX(-50%);
+    /* FIXED: Added to properly center */
+  }
+
+  .live-insights-container {
+    top: 35px;
+    left: calc(50% + 150px);
+    /* FIXED: Position relative to center */
+    height: 42px;
+    padding: 0 16px;
+  }
+
+  /* Remove the duplicate search-container rule */
+  /* .search-container {
+    left: 35%;
+  } */
+}
+
+/* 1024px breakpoint - FIXED */
+@media screen and (max-width: 1024px) {
+
+  /* Main containers */
+  .football-main-content {
+    left: 105px;
+    right: 105px;
+    top: 80px;
+    height: calc(100vh - 105px);
+  }
+
+  /* Search and top containers - FIXED */
+  .search-container {
+    top: 30px;
+    width: 250px;
+    height: 40px;
+    padding: 0 14px;
+    left: 50%;
+    /* FIXED: Changed from 35% to 50% */
+    transform: translateX(-50%);
+    /* FIXED: Added to properly center */
+  }
+
+  .live-insights-container {
+    top: 30px;
+    left: calc(50% + 135px);
+    /* FIXED: Adjusted position */
+    height: 40px;
+    padding: 0 14px;
+  }
+
+  /* Remove the duplicate search-container rule */
+  /* .search-container {
+    left: 35%;
+  } */
+}
+
+/* 900px breakpoint - FIXED */
+@media screen and (max-width: 900px) {
+
+  /* Main containers */
+  .football-main-content {
+    left: 95px;
+    right: 95px;
+    top: 75px;
+    height: calc(100vh - 100px);
+  }
+
+  /* Search and top containers - FIXED */
+  .search-container {
+    top: 25px;
+    width: 230px;
+    height: 38px;
+    padding: 0 12px;
+    left: 50%;
+    /* FIXED: Ensure centered */
+    transform: translateX(-50%);
+    /* FIXED: Ensure centered */
+  }
+
+  .live-insights-container {
+    top: 25px;
+    left: calc(50% + 125px);
+    /* FIXED: Adjusted position */
+    height: 38px;
+    padding: 0 12px;
+  }
+}
+
+/* 800px breakpoint - FIXED */
+@media screen and (max-width: 800px) {
+
+  /* Main containers */
+  .football-main-content {
+    left: 90px;
+    right: 90px;
+    top: 70px;
+    height: calc(100vh - 95px);
+  }
+
+  /* Search and top containers - FIXED */
+  .search-container {
+    top: 22px;
+    width: 210px;
+    height: 36px;
+    left: 50%;
+    /* FIXED: Ensure centered */
+    transform: translateX(-50%);
+    /* FIXED: Ensure centered */
+  }
+
+  .live-insights-container {
+    top: 22px;
+    left: calc(50% + 115px);
+    /* FIXED: Adjusted position */
+    height: 36px;
+    padding: 0 10px;
+  }
+}
+
+/* 768px breakpoint - FIXED */
+@media screen and (max-width: 768px) {
+
+  /* Main containers */
+  .football-main-content {
+    left: 85px;
+    right: 85px;
+    top: 70px;
+    height: calc(100vh - 90px);
+  }
+
+  /* Search and top containers - FIXED */
+  .search-container {
+    top: 20px;
+    width: 200px;
+    height: 34px;
+    padding: 0 10px;
+    left: 50%;
+    /* FIXED: Ensure centered */
+    transform: translateX(-50%);
+    /* FIXED: Ensure centered */
+  }
+
+  .live-insights-container {
+    top: 20px;
+    left: calc(50% + 110px);
+    /* FIXED: Adjusted position */
+    height: 34px;
+    padding: 0 9px;
+  }
+}
+
+/* Add this media query to handle when Live Insights needs to wrap below search */
+@media screen and (max-width: 850px) {
+  .live-insights-container {
+    display: none;
+    /* Hide on very small tablets, can show in hamburger menu */
+  }
+}
+
+/* For better spacing on tablets */
+@media screen and (max-width: 1024px) and (min-width: 769px) {
+  .top-right-container {
+    gap: 10px;
+    /* Reduce gap on tablets */
+  }
+
+  .profile-container {
+    padding: 8px 10px;
+    /* Adjust padding */
+  }
+
+  .profile-name {
+    font-size: 11px;
+    /* Slightly smaller text */
+  }
+
+  .profile-title {
+    font-size: 9px;
+    /* Slightly smaller text */
+  }
+}

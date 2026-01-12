@@ -1,0 +1,346 @@
+.pa-content {
+    padding: 15px 0px 15px 0px;    
+    width: 100%;
+    height: 100%;
+}
+
+.pa-container {
+    display: flex;
+    gap: 15px;
+    justify-content: space-between;
+    width: 100%;
+    min-height: 350px;
+    flex-wrap: wrap;
+}
+
+.pa-box {
+    flex: 1;
+    min-width: 300px;
+    background-color: rgba(26, 33, 66, 0.8);
+    backdrop-filter: blur(30px);
+    filter: brightness(1.15);
+    border-radius: 10px;
+    padding: 15px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+.pa-heading {
+    color: white;
+    font-size: 20px;
+    margin-bottom: 15px;
+    text-align: left;
+    font-weight: 600;
+    letter-spacing: 1px;
+    padding-left: 10px;
+}
+
+.pa-select-wrapper {
+    padding: 0 10px;
+    margin-bottom: 15px;
+}
+
+.pa-select {
+    width: 100%;
+    padding: 10px;
+    border-radius: 5px;
+    background-color: rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    color: white;
+    font-size: 15px;
+    cursor: pointer;
+    outline: none;
+}
+
+.pa-select:hover {
+    background-color: rgba(255, 255, 255, 0.15);
+}
+
+.pa-select option {
+    background-color: #0b133d;
+    color: white;
+    padding: 12px;
+}
+
+/* Style the dropdown when opened */
+.pa-select:focus {
+    border-color: rgba(255, 255, 255, 0.3);
+    background-color: rgba(255, 255, 255, 0.15);
+}
+
+/* Custom scrollbar for Webkit browsers */
+.pa-select::-webkit-scrollbar {
+    width: 8px;
+}
+
+.pa-select::-webkit-scrollbar-track {
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 4px;
+}
+
+.pa-select::-webkit-scrollbar-thumb {
+    background: rgba(255, 255, 255, 0.3);
+    border-radius: 4px;
+}
+
+.pa-select::-webkit-scrollbar-thumb:hover {
+    background: rgba(255, 255, 255, 0.4);
+}
+
+/* Ensure dropdown options are scrollable */
+.pa-select optgroup,
+.pa-select option {
+    max-height: 200px;
+    padding: 12px;
+}
+
+.pa-info-container {
+    display: flex;
+    align-items: flex-start;
+    gap: 15px;
+    padding: 0 10px;
+    flex-wrap: wrap;
+}
+
+.pa-circle {
+    width: 130px;
+    height: 130px;
+    border-radius: 50%;
+    background-color: rgba(255, 255, 255, 0.1);
+    position: relative;
+    flex-shrink: 0;
+}
+
+.pa-image {
+    width: 117px;
+    height: 117px;
+    object-fit: cover;
+    border-radius: 50%;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+}
+
+.pa-details {
+    flex: 1;
+    min-width: 200px;
+    color: white;
+}
+
+.pa-name {
+    font-size: 18px;
+    font-weight: 600;
+    margin-bottom: 12px;
+    color: white;
+}
+
+.pa-detail-item {
+    margin-bottom: 8px;
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+}
+
+.pa-stats-row {
+    display: flex;
+    gap: 15px;
+    margin-top: 12px;
+    flex-wrap: wrap;
+}
+
+.pa-stat-item {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    min-width: 80px;
+}
+
+.pa-label {
+    color: rgba(255, 255, 255, 0.7);
+    font-size: 13px;
+}
+
+.pa-value {
+    font-size: 15px;
+    font-weight: 500;
+}
+
+/* Stats Boxes Styles */
+.pa-stats-boxes {
+    display: flex;
+    gap: 12px;
+    margin-top: 15px;
+    padding: 0 10px;
+    flex-wrap: wrap;
+}
+
+.pa-stat-box {
+    flex: 1;
+    min-width: 90px;
+    background-color: rgba(255, 255, 255, 0.1);
+    border-radius: 8px;
+    padding: 12px 8px;
+    text-align: center;
+    backdrop-filter: blur(5px);
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.pa-stat-box-value {
+    color: white;
+    font-size: 20px;
+    font-weight: 600;
+}
+
+.pa-stat-box-title {
+    color: rgba(255, 255, 255, 0.8);
+    font-size: 13px;
+    font-weight: 500;
+    letter-spacing: 0.5px;
+    margin: 0;
+}
+
+/* Compare Button Styles */
+.pa-compare-container {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+}
+
+.pa-compare-button {
+    width: 100%;
+    background-color: rgba(26, 33, 66, 0.8);
+    filter: brightness(1.15);
+    color: white;
+    padding: 12px;
+    border: none;
+    border-radius: 10px;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    letter-spacing: 1px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    backdrop-filter: blur(30px);
+}
+
+/* Media Queries */
+@media screen and (max-width: 1200px) {
+    .pa-box {
+        flex: 1 1 calc(50% - 15px);
+    }
+}
+
+@media screen and (max-width: 768px) {
+    .pa-container {
+        flex-direction: column;
+    }
+    
+    .pa-box {
+        width: 100%;
+    }
+
+    .pa-info-container {
+        justify-content: center;
+    }
+
+    .pa-details {
+        text-align: center;
+    }
+
+    .pa-stats-row {
+        justify-content: center;
+    }
+
+    .pa-stats-boxes {
+        justify-content: center;
+    }
+
+    .pa-compare-button {
+        padding: 10px;
+    }
+}
+
+@media screen and (max-width: 480px) {
+    .pa-content {
+        padding: 10px;
+    }
+
+    .pa-circle {
+        width: 110px;
+        height: 110px;
+    }
+
+    .pa-image {
+        width: 99px;
+        height: 99px;
+    }
+
+    .pa-name {
+        font-size: 16px;
+    }
+
+    .pa-heading {
+        font-size: 16px;
+    }
+
+    .pa-stats-row {
+        gap: 12px;
+    }
+
+    .pa-stat-item {
+        min-width: 70px;
+    }
+
+    .pa-label {
+        font-size: 12px;
+    }
+
+    .pa-value {
+        font-size: 14px;
+    }
+
+    .pa-stat-box {
+        padding: 10px 8px;
+    }
+
+    .pa-stat-box-value {
+        font-size: 18px;
+    }
+
+    .pa-stat-box-title {
+        font-size: 12px;
+    }
+
+    .pa-compare-button {
+        font-size: 14px;
+        padding: 10px;
+    }
+}
+
+.pa-header-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    /* margin-bottom: 15px; */
+    /* padding: 0 10px; */
+}
+
+.pa-reset-button {
+    background-color: #AC0202;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    backdrop-filter: blur(30px);
+    filter: brightness(1.15);
+    color: white;
+    border: none;
+    padding: 8px 16px;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: 500;
+    transition: all 0.2s ease;
+}
+
+.pa-reset-button:hover {
+    filter: brightness(1.3);
+} 

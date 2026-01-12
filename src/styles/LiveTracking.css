@@ -1,0 +1,193 @@
+.ltj-tracking-buttons {
+  display: flex;
+  gap: 16px;
+  margin-top: 15px;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.ltj-tracking-btn-group {
+  display: flex;
+  gap: 16px;
+}
+
+.ltj-tracking-btn {
+  padding: 12px 24px;
+  font-size: 16px;
+  font-weight: 600;
+  font-family: 'Ebirma', sans-serif;
+  color: #ffffff;
+  background: #1A2142CC;
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.1), 0 4px 8px rgba(0, 0, 0, 0.2);
+}
+
+.ltj-tracking-btn:hover {
+  background: #232b4dcc;
+  box-shadow: 0 6px 16px rgba(0,0,0,0.25);
+}
+
+.ltj-tracking-btn.selected {
+  background: #FFC000;
+  color: #000000;
+  border-color: #FFC000;
+  box-shadow: 
+    inset 0 2px 4px rgba(0, 0, 0, 0.2),
+    0 4px 8px rgba(255, 192, 0, 0.3);
+}
+
+.ltj-tracking-btn.selected:hover {
+  background: #FFC000;
+  box-shadow: 
+    inset 0 2px 4px rgba(0, 0, 0, 0.2),
+    0 6px 12px rgba(255, 192, 0, 0.4);
+}
+
+.ltj-live-tracking-content {
+  /* Add any additional styles for the main content wrapper if needed */
+}
+
+.ltj-tracking-placeholder {
+  /* Add any additional styles for the placeholder if needed */
+}
+
+.ltj-ground-container {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-top: 15px;
+  margin-bottom: 32px;
+}
+
+.ltj-ground-svg {
+  width: 100%;
+  min-width: 0;
+  max-width: none;
+  height: auto;
+  background: #2E7D32;
+  border-radius: 12px;
+  box-shadow: 0 4px 16px rgba(0,0,0,0.18);
+  display: block;
+  margin-left: 0;
+  box-sizing: border-box;
+}
+
+@media screen and (max-width: 1799px) {
+  .ltj-ground-svg {
+    height: 290px;
+    min-height: 0;
+    max-height: 360px;
+  }
+}
+
+.ltj-settings-button {
+  padding: 12px 24px;
+  font-size: 16px;
+  font-weight: 600;
+  font-family: 'Ebirma', sans-serif;
+  color: #ffffff;
+  background: #1A2142CC;
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.1), 0 4px 8px rgba(0, 0, 0, 0.2);
+  margin-left: 16px;
+}
+
+.ltj-settings-button:hover {
+  background: #232b4dcc;
+  box-shadow: 0 6px 16px rgba(0,0,0,0.25);
+}
+
+.ltj-settings-modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.7);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+}
+
+.ltj-settings-modal {
+  background: #000000;
+  padding: 25px;
+  border-radius: 8px;
+  width: 400px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.5);
+  color: white;
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+}
+
+.ltj-settings-modal h2 {
+  margin-top: 0;
+  color: white;
+  font-family: 'Ebrima', sans-serif;
+  font-size: 1.5rem;
+  margin-bottom: 20px;
+}
+
+.ltj-settings-form {
+  margin: 20px 0;
+}
+
+.ltj-settings-form label {
+  display: block;
+  margin-bottom: 15px;
+  color: #ffffff;
+  font-family: 'Ebrima', sans-serif;
+}
+
+.ltj-settings-form input {
+  width: 100%;
+  padding: 10px;
+  margin-top: 8px;
+  border-radius: 4px;
+  border: 1px solid #404040;
+  background: #1a1a1a;
+  color: white;
+  font-family: 'Ebrima', sans-serif;
+}
+
+.ltj-settings-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+  margin-top: 20px;
+}
+
+.ltj-cancel-button, .ltj-save-button {
+  padding: 10px 20px;
+  border-radius: 6px;
+  border: none;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s, color 0.2s, box-shadow 0.2s;
+}
+
+.ltj-cancel-button {
+  background: #1A2142CC;
+  color: #fff;
+}
+
+.ltj-cancel-button:hover {
+  background: #232b4dcc;
+}
+
+.ltj-save-button {
+  background: #FFC000;
+  color: #000;
+} 
